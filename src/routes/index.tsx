@@ -228,7 +228,7 @@ function Hero() {
             ["25+", "Anos de experiência"],
             ["2.400+", "Projetos entregues"],
             ["AISI 304/430", "Aço certificado"],
-            ["BR", "Entrega nacional"],
+            ["BR", "Atendemos todo o território nacional"],
           ].map(([n, l]) => (
             <div key={l} className="bg-ink brushed-steel px-5 py-4">
               <div className="serif text-paper text-chrome text-2xl md:text-3xl relative z-10">{n}</div>
@@ -350,17 +350,16 @@ function Factory() {
           <span className="eyebrow text-paper/60">— 02 / Nossa fábrica</span>
           <div className="mt-12 md:mt-0">
             <h2 className="serif text-paper text-[clamp(1.6rem,4.2vw,4rem)] break-words">
-              Infraestrutura completa de engenharia em aço.
+              Infraestrutura completa para desenvolver soluções em aço.
             </h2>
             <p className="mt-8 max-w-md text-paper/70 leading-relaxed">
-              Operamos com máquinas de corte a laser, dobradeiras de alta
-              precisão e bancadas de solda rigorosamente equipadas.
-              Cada etapa do processo acontece dentro da MetalBoa — garantindo
-              padrão e excelência.
+              Operamos com equipamentos de corte, dobra e solda de alta
+              precisão conferindo qualidade ao produto final e confiabilidade
+              nos processos, garantindo padrão e excelência.
             </p>
             <div className="mt-12 grid grid-cols-2 gap-px bg-paper/15">
               {[
-                ["Corte a Laser", "Alta precisão"],
+                ["Corte, dobra e solda", "Alta precisão"],
                 ["Tolerância", "Rigorosa"],
                 ["Inox AISI", "Padrão Premium"],
                 ["Acabamento", "Impecável"],
@@ -391,9 +390,9 @@ function MaterialBlock() {
             tocar.
           </h2>
           <p className="mt-8 max-w-md text-ink-soft leading-relaxed">
-            Cantos arredondados sob raio de 3 mm. Acabamento escovado direção
-            única. Soldas alisadas até desaparecerem. O inox da MetalBoa não
-            tem emenda visível, não tem rebarba, não tem improviso.
+            Acabamento escovado direção única. Soldas alisadas até
+            desaparecerem. Na MetalBoa não tem emenda visível, não
+            tem rebarba, não tem improviso.
           </p>
           <div className="mt-10 flex items-center gap-4 font-mono text-[11px] tracking-[0.2em] uppercase text-ink-soft">
             <span className="h-px w-10 bg-ink-soft" />
