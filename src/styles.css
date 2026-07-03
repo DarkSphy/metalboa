@@ -1,0 +1,285 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-mist: var(--mist);
+  --color-steel: var(--steel);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-onbrand: var(--onbrand);
+  --color-muted: var(--mist);
+  --color-muted-foreground: var(--ink-soft);
+  --color-primary: var(--brand);
+  --color-primary-foreground: var(--onbrand);
+  --color-border: var(--rule);
+  --color-ring: var(--brand);
+  --radius-lg: 0;
+}
+
+:root {
+  /* MetalBoa brand — extracted from logo */
+  --brand: oklch(0.45 0.16 264);            /* logo blue #2F4EAB-ish */
+  --brand-deep: oklch(0.32 0.13 264);
+  --brand-soft: oklch(0.94 0.03 264);
+  --onbrand: oklch(0.99 0 0);
+
+  --paper: oklch(0.985 0.002 250);          /* off-white #f7f7f5 feel */
+  --ink: oklch(0.16 0.01 260);              /* near-black with cool tint */
+  --ink-soft: oklch(0.42 0.01 260);
+  --rule: oklch(0.88 0.005 260);
+  --mist: oklch(0.955 0.003 260);
+  --steel: oklch(0.55 0.005 260);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+}
+
+@layer base {
+  * { border-color: var(--color-rule); box-sizing: border-box; }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+    position: relative;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+    position: relative;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><circle cx='12' cy='12' r='3' fill='%23ffffff'/><circle cx='12' cy='12' r='6' fill='%2360a5fa' opacity='0.8'/><circle cx='12' cy='12' r='10' fill='%2393c5fd' opacity='0.3'/></svg>") 12 12, auto;
+  }
+  a, button {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><circle cx='16' cy='16' r='4' fill='%23ffffff'/><circle cx='16' cy='16' r='8' fill='%233b82f6' opacity='0.9'/><circle cx='16' cy='16' r='14' fill='%2360a5fa' opacity='0.4'/></svg>") 16 16, pointer !important;
+  }
+  ::selection { background: var(--brand); color: var(--onbrand); }
+}
+
+@utility serif {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+@utility hairline {
+  height: 1px;
+  background: var(--rule);
+  width: 100%;
+}
+
+@utility marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+
+/* Subtle film grain for premium feel */
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/></svg>");
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@utility shimmer-bg {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 1) 40%,
+    rgba(230, 235, 240, 1) 50%,
+    rgba(255, 255, 255, 1) 60%,
+    rgba(255, 255, 255, 0.95) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 6s infinite linear;
+}
+
+@utility brushed-steel {
+  position: relative;
+  background-color: var(--ink);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.15;
+    background-image: 
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/></svg>"),
+      repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(255,255,255,0.05) 1px, rgba(255,255,255,0.05) 2px);
+    mix-blend-mode: overlay;
+  }
+}
+
+@utility text-chrome {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #a0a5b0 40%,
+    #606570 50%,
+    #b0b5c0 60%,
+    #ffffff 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility laser-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  z-index: 1;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+    transform: skewX(-20deg);
+    transition: all 0.5s ease;
+    z-index: -1;
+  }
+  &:hover::before {
+    left: 150%;
+  }
+}
+
+@utility laser-button-dark {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  z-index: 1;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transform: skewX(-20deg);
+    transition: all 0.5s ease;
+    z-index: -1;
+  }
+  &:hover::before {
+    left: 150%;
+  }
+}
+
+@keyframes text-shimmer-anim {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@utility text-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-paper) 0%,
+    var(--color-paper) 40%,
+    var(--color-brand) 50%,
+    var(--color-paper) 60%,
+    var(--color-paper) 100%
+  );
+  background-size: 200% 100%;
+  animation: text-shimmer-anim 5s infinite linear;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 0 0 rgba(30, 75, 138, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(30, 75, 138, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(30, 75, 138, 0); }
+}
+
+@utility glow-pulse {
+  animation: pulse-glow 2s infinite;
+}
+
+@utility laser-border {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid transparent;
+    transition: border-color 0.8s ease;
+    pointer-events: none;
+    z-index: 10;
+  }
+  &:hover::after {
+    border-color: var(--color-brand);
+    box-shadow: inset 0 0 15px rgba(47, 78, 171, 0.5);
+  }
+}
+
+@utility mask-reveal-layer {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-ink);
+  z-index: 20;
+  transform-origin: left;
+}
+
+@utility glass-blue {
+  background: radial-gradient(circle at top right, rgba(47, 78, 171, 0.15), transparent 60%),
+              radial-gradient(circle at bottom left, rgba(47, 78, 171, 0.2), transparent 50%);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border-top: 1px solid rgba(47, 78, 171, 0.15);
+  border-bottom: 1px solid rgba(47, 78, 171, 0.15);
+}
+
+@keyframes marquee-anim {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@utility animate-marquee {
+  animation: marquee-anim 30s linear infinite;
+}
