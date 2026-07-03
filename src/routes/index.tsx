@@ -439,7 +439,7 @@ function Segments() {
             </h2>
           </div>
           <span className="hidden font-mono text-[11px] tracking-[0.2em] uppercase text-paper/60 md:block">
-            05 segmentos · 12 estados
+            Projetos pelo Brasil
           </span>
         </div>
       </div>
@@ -505,8 +505,8 @@ function Process() {
   const steps = [
     ["Planejamento", "Visita técnica, levantamento e briefing com sua equipe."],
     ["Projeto", "Desenho 2D e 3D, especificação de chapa e acabamento."],
-    ["Corte", "Laser de fibra com tolerância de décimos de milímetro."],
-    ["Dobra", "CNC com programação dedicada para cada peça."],
+    ["Corte", "Corte preciso executado sob medida para cada necessidade."],
+    ["Dobra", "Dobra executada com alto padrão de qualidade para garantir o encaixe perfeito."],
     ["Soldagem", "TIG em atmosfera de argônio, junta contínua e alisada."],
     ["Acabamento", "Escovação, polimento e inspeção peça por peça."],
     ["Entrega", "Logística própria com proteção dedicada para inox."],
