@@ -270,20 +270,18 @@ function SingleLogo({ src }: { src: string }) {
 }
 
 function Clients() {
-  const gridLogos = Array.from({ length: 3 }).flatMap((_, row) => 
-    Array.from({ length: 5 }).map((_, col) => (
-      <SpriteLogo key={`grid-${row}-${col}`} row={row} col={col} />
-    ))
-  );
-
-  const singleLogos = [
+  const allLogos = [
+    <SingleLogo key="cemig" src="/cemig.jpg" />,
+    <SingleLogo key="ma" src="/ma.jpg" />,
+    <SingleLogo key="remo" src="/remo.jpg" />,
+    <SingleLogo key="ultra" src="/ultra.jpg" />,
+    <SingleLogo key="encel" src="/encel.jpg" />,
     <SingleLogo key="als" src="/als.jpg" />,
     <SingleLogo key="panela" src="/panela.jpg" />,
     <SingleLogo key="goncalo" src="/goncalo.jpg" />,
     <SingleLogo key="gol" src="/gol.jpg" />
   ];
 
-  const allLogos = [...gridLogos, ...singleLogos];
   const duplicatedLogos = [...allLogos, ...allLogos];
 
   return (
