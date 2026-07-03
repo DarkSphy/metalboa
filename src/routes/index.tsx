@@ -243,35 +243,59 @@ function Hero() {
   );
 }
 
+function SpriteLogo({ row, col }: { row: number, col: number }) {
+  return (
+    <div className="w-32 h-20 md:w-40 md:h-24 overflow-hidden relative bg-white rounded-sm opacity-60 hover:opacity-100 transition-opacity flex-shrink-0 mx-4 md:mx-6 shadow-sm">
+      <img 
+        src="/grid.jpg" 
+        alt="Logo Parceiro"
+        className="absolute max-w-none"
+        style={{
+          width: '500%',
+          height: '300%',
+          left: `-${col * 100}%`,
+          top: `-${row * 100}%`,
+        }}
+      />
+    </div>
+  );
+}
+
+function SingleLogo({ src }: { src: string }) {
+  return (
+    <div className="w-32 h-20 md:w-40 md:h-24 bg-white rounded-sm opacity-60 hover:opacity-100 transition-opacity flex items-center justify-center p-3 flex-shrink-0 mx-4 md:mx-6 shadow-sm">
+      <img src={src} alt="Logo Parceiro" className="max-w-full max-h-full object-contain" />
+    </div>
+  );
+}
+
 function Clients() {
-  const clients = [
-    { name: "Cemig" }, { name: "Remo" }, { name: "Encel" },
-    { name: "Ultra Energia" }, { name: "MA Eletromecânica" }, { name: "bhip" },
-    { name: "Vamos Locação" }, { name: "tonanni" }, { name: "B.TobacE" },
-    { name: "NCSR Energia" }, { name: "Telemont" }, { name: "Invesp" },
-    { name: "TS Infraestrutura" }, { name: "Provac" }, { name: "Embark" },
-    { name: "GOL" }, { name: "ALS" }, { name: "Estância Panela de Pedra" }
+  const gridLogos = [];
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 5; col++) {
+      gridLogos.push(<SpriteLogo key={`grid-${row}-${col}`} row={row} col={col} />);
+    }
+  }
+
+  const singleLogos = [
+    <SingleLogo key="als" src="/als.jpg" />,
+    <SingleLogo key="panela" src="/panela.jpg" />,
+    <SingleLogo key="goncalo" src="/goncalo.jpg" />,
+    <SingleLogo key="gol" src="/gol.jpg" />
   ];
-  
-  // Duplicate array for seamless infinite marquee loop
-  const duplicatedClients = [...clients, ...clients];
+
+  const allLogos = [...gridLogos, ...singleLogos];
+  const duplicatedLogos = [...allLogos, ...allLogos];
 
   return (
-    <section className="bg-ink py-10 md:py-16 border-y border-rule overflow-hidden w-full max-w-[100vw]">
+    <section className="bg-ink py-12 md:py-20 border-y border-rule overflow-hidden w-full max-w-[100vw]">
       <div className="mx-auto max-w-[1600px] px-6 md:px-12 mb-10 text-center md:text-left">
         <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-brand">Empresas que confiam na MetalBoa</span>
       </div>
       <div className="w-full flex flex-nowrap overflow-hidden marquee-mask">
-        <ul className="flex items-center justify-start [&_li]:mx-10 [&_li]:max-w-none animate-marquee whitespace-nowrap">
-          {duplicatedClients.map((client, index) => (
-            <li key={index} className="flex items-center justify-center opacity-40 hover:opacity-100 transition-opacity duration-300">
-              {/* LOGO PLACEHOLDER */}
-              <div className="h-12 w-auto min-w-[120px] flex items-center justify-center border border-white/20 rounded-sm bg-white/5 px-6 py-2">
-                <span className="serif text-paper/80 text-lg">{client.name}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="flex items-center justify-start animate-marquee whitespace-nowrap">
+          {duplicatedLogos}
+        </div>
       </div>
     </section>
   );
