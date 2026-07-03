@@ -270,12 +270,11 @@ function SingleLogo({ src }: { src: string }) {
 }
 
 function Clients() {
-  const gridLogos: JSX.Element[] = [];
-  for (let row = 0; row < 3; row++) {
-    for (let col = 0; col < 5; col++) {
-      gridLogos.push(<SpriteLogo key={`grid-${row}-${col}`} row={row} col={col} />);
-    }
-  }
+  const gridLogos = Array.from({ length: 3 }).flatMap((_, row) => 
+    Array.from({ length: 5 }).map((_, col) => (
+      <SpriteLogo key={`grid-${row}-${col}`} row={row} col={col} />
+    ))
+  );
 
   const singleLogos = [
     <SingleLogo key="als" src="/als.jpg" />,
