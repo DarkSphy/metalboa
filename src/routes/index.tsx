@@ -560,153 +560,124 @@ function Process() {
 }
 
 function Projects() {
+  const images = [
+    {
+      src: "/projeto-3d-1.jpg",
+      title: "Exaustão e Ventilação",
+      desc: "Projeto de coifas e dutos",
+      aspect: "aspect-[4/3]",
+    },
+    {
+      src: "/projeto-3d-2.jpg",
+      title: "Cozinha Profissional",
+      desc: "Layout completo",
+      aspect: "aspect-[4/5]",
+    },
+    {
+      src: "/projeto-3d-3.jpg",
+      title: "Linha de Distribuição",
+      desc: "Balcão self-service",
+      aspect: "aspect-[4/5]",
+    },
+    {
+      src: "/projeto-3d-4.jpg",
+      title: "Preparo e Lavagem",
+      desc: "Bancadas e pias sob medida",
+      aspect: "aspect-[4/3]",
+    },
+  ];
+
   return (
     <section id="projetos" className="bg-paper px-6 py-32 md:px-12 md:py-48">
       <div className="mx-auto max-w-[1600px]">
         <div className="grid grid-cols-12 items-end gap-6 border-b border-rule pb-10">
           <div className="col-span-12 md:col-span-8">
-            <span className="eyebrow">— 06 / Projetos realizados</span>
+            <span className="eyebrow">— 06 / Engenharia e Projeto</span>
             <h2 className="serif mt-6 text-ink text-[clamp(2.2rem,4.6vw,4.8rem)]">
-              Cada projeto é um <em className="italic text-brand">retrato</em>{" "}
-              da operação que ele serve.
+              Do ambiente virtual para a <em className="italic text-brand">realidade</em> em aço inox.
             </h2>
           </div>
           <div className="col-span-12 md:col-span-4">
             <p className="text-ink-soft leading-relaxed">
-              Selecionamos três entregas recentes que mostram como a MetalBoa
-              traduz exigência operacional em peças de aço.
+              Nossos projetos nascem no ambiente 3D com precisão milimétrica. Explore nossas modelagens que orientam a execução perfeita de cada equipamento, garantindo um encaixe ideal e funcionalidade impecável.
             </p>
           </div>
         </div>
 
-        <div className="mt-16 grid grid-cols-12 gap-6">
-          <motion.figure
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9 }}
-            className="col-span-12 md:col-span-8 group cursor-pointer"
-          >
-            <div className="relative overflow-hidden rounded-sm">
-              <img
-                src={kitchenRestaurant}
-                alt="Cozinha profissional entregue pela MetalBoa"
-                width={1280}
-                height={1600}
-                loading="lazy"
-                className="aspect-[5/4] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-white/5 backdrop-blur-[3px] opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-8 border border-white/20 pointer-events-none">
-                <span className="font-mono text-white/90 tracking-widest text-[11px] uppercase mb-2">Visão Interna</span>
-                <span className="serif text-white text-3xl">Detalhes do Projeto +</span>
-              </div>
-            </div>
-            <figcaption className="mt-4 flex items-baseline justify-between border-t border-rule pt-4">
-              <div>
-                <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-ink-soft">
-                  Restaurante · São Paulo
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          <div className="flex flex-col gap-6 md:gap-8">
+            {images.slice(0, 2).map((img, i) => (
+              <motion.figure
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.9, delay: i * 0.1 }}
+                className="group cursor-pointer"
+              >
+                <div className="relative overflow-hidden rounded-sm">
+                  <img
+                    src={img.src}
+                    alt={img.title}
+                    width={1600}
+                    height={1600}
+                    loading="lazy"
+                    className={`${img.aspect} w-full object-cover transition-transform duration-700 group-hover:scale-105 bg-gray-200/50`}
+                  />
+                  <div className="absolute inset-0 bg-black/5 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-8 border border-white/20 pointer-events-none">
+                    <span className="font-mono text-white/90 tracking-widest text-[11px] uppercase mb-2">Visão do Projeto</span>
+                    <span className="serif text-white text-3xl">Explorar Modelagem +</span>
+                  </div>
                 </div>
-                <div className="serif mt-2 text-ink text-2xl">Cozinha completa, 142 m²</div>
-              </div>
-              <span className="font-mono text-[11px] text-ink-soft">2024</span>
-            </figcaption>
-          </motion.figure>
+                <figcaption className="mt-4 flex items-baseline justify-between border-t border-rule pt-4">
+                  <div>
+                    <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-ink-soft">
+                      Projeto 3D
+                    </div>
+                    <div className="serif mt-2 text-ink text-2xl">{img.title}</div>
+                  </div>
+                  <span className="font-mono text-[11px] text-ink-soft text-right max-w-[150px]">{img.desc}</span>
+                </figcaption>
+              </motion.figure>
+            ))}
+          </div>
 
-          <motion.figure
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, delay: 0.1 }}
-            className="col-span-12 md:col-span-4 md:mt-32 group cursor-pointer"
-          >
-            <div className="relative overflow-hidden rounded-sm">
-              <img
-                src={segHotel}
-                alt="Cozinha de hotel"
-                width={1280}
-                height={1600}
-                loading="lazy"
-                className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-white/5 backdrop-blur-[3px] opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-8 border border-white/20 pointer-events-none">
-                <span className="font-mono text-white/90 tracking-widest text-[11px] uppercase mb-2">Visão Interna</span>
-                <span className="serif text-white text-3xl">Detalhes do Projeto +</span>
-              </div>
-            </div>
-            <figcaption className="mt-4 flex items-baseline justify-between border-t border-rule pt-4">
-              <div>
-                <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-ink-soft">
-                  Rede hoteleira · RJ
+          <div className="flex flex-col gap-6 md:gap-8 md:mt-32">
+            {images.slice(2, 4).map((img, i) => (
+              <motion.figure
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.9, delay: (i + 2) * 0.1 }}
+                className="group cursor-pointer"
+              >
+                <div className="relative overflow-hidden rounded-sm">
+                  <img
+                    src={img.src}
+                    alt={img.title}
+                    width={1600}
+                    height={1600}
+                    loading="lazy"
+                    className={`${img.aspect} w-full object-cover transition-transform duration-700 group-hover:scale-105 bg-gray-200/50`}
+                  />
+                  <div className="absolute inset-0 bg-black/5 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-8 border border-white/20 pointer-events-none">
+                    <span className="font-mono text-white/90 tracking-widest text-[11px] uppercase mb-2">Visão do Projeto</span>
+                    <span className="serif text-white text-3xl">Explorar Modelagem +</span>
+                  </div>
                 </div>
-                <div className="serif mt-2 text-ink text-2xl">Back of house</div>
-              </div>
-              <span className="font-mono text-[11px] text-ink-soft">2024</span>
-            </figcaption>
-          </motion.figure>
-
-          <motion.figure
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9 }}
-            className="col-span-12 md:col-span-5 group cursor-pointer"
-          >
-            <div className="relative overflow-hidden rounded-sm">
-              <img
-                src={segHospital}
-                alt="Mobiliário hospitalar inox"
-                width={1280}
-                height={1600}
-                loading="lazy"
-                className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-white/5 backdrop-blur-[3px] opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-8 border border-white/20 pointer-events-none">
-                <span className="font-mono text-white/90 tracking-widest text-[11px] uppercase mb-2">Visão Interna</span>
-                <span className="serif text-white text-3xl">Detalhes do Projeto +</span>
-              </div>
-            </div>
-            <figcaption className="mt-4 flex items-baseline justify-between border-t border-rule pt-4">
-              <div>
-                <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-ink-soft">
-                  Hospital · MG
-                </div>
-                <div className="serif mt-2 text-ink text-2xl">Bancadas clínicas</div>
-              </div>
-              <span className="font-mono text-[11px] text-ink-soft">2023</span>
-            </figcaption>
-          </motion.figure>
-
-          <motion.figure
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, delay: 0.1 }}
-            className="col-span-12 md:col-span-7 group cursor-pointer"
-          >
-            <div className="relative overflow-hidden rounded-sm">
-              <img
-                src={procFinishing}
-                alt="Acabamento manual"
-                width={1600}
-                height={1100}
-                loading="lazy"
-                className="aspect-[16/11] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-white/5 backdrop-blur-[3px] opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-8 border border-white/20 pointer-events-none">
-                <span className="font-mono text-white/90 tracking-widest text-[11px] uppercase mb-2">Visão Interna</span>
-                <span className="serif text-white text-3xl">Detalhes do Projeto +</span>
-              </div>
-            </div>
-            <figcaption className="mt-4 flex items-baseline justify-between border-t border-rule pt-4">
-              <div>
-                <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-ink-soft">
-                  Fábrica · São Paulo
-                </div>
-                <div className="serif mt-2 text-ink text-2xl">Acabamento manual</div>
-              </div>
-              <span className="font-mono text-[11px] text-ink-soft">Em produção</span>
-            </figcaption>
-          </motion.figure>
+                <figcaption className="mt-4 flex items-baseline justify-between border-t border-rule pt-4">
+                  <div>
+                    <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-ink-soft">
+                      Projeto 3D
+                    </div>
+                    <div className="serif mt-2 text-ink text-2xl">{img.title}</div>
+                  </div>
+                  <span className="font-mono text-[11px] text-ink-soft text-right max-w-[150px]">{img.desc}</span>
+                </figcaption>
+              </motion.figure>
+            ))}
+          </div>
         </div>
       </div>
     </section>
