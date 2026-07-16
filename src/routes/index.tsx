@@ -49,9 +49,9 @@ function Header() {
 
   const nav = [
     { label: "Fábrica", href: "#fabrica" },
+    { label: "Soluções", href: "#projetos" },
     { label: "Segmentos", href: "#segmentos" },
     { label: "Processo", href: "#processo" },
-    { label: "Projetos", href: "#projetos" },
     { label: "Contato", href: "#contato" },
   ];
 
@@ -97,7 +97,7 @@ function Header() {
                 : "border-paper text-paper hover:bg-paper hover:text-ink"
             }`}
           >
-            Orçamento
+            Análise Técnica
             <span className="transition-transform group-hover:translate-x-0.5">→</span>
           </a>
           <button
@@ -134,7 +134,7 @@ function Header() {
             onClick={() => setIsMobileMenuOpen(false)}
             className="mt-8 border border-ink px-8 py-4 font-mono text-sm tracking-[0.2em] uppercase text-ink hover:bg-ink hover:text-paper transition-all"
           >
-            Solicitar Orçamento
+            Solicitar Análise Técnica
           </a>
         </nav>
       </div>
@@ -186,10 +186,9 @@ function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.1, delay: 0.15, ease: [0.2, 0.8, 0.2, 1] }}
-            className="serif col-span-12 text-paper text-[clamp(2rem,8.5vw,8.5rem)] md:col-span-10 relative overflow-hidden pb-4 break-words"
+            className="serif col-span-12 text-paper text-[clamp(1.8rem,7.5vw,7.5rem)] md:col-span-10 relative overflow-hidden pb-4 break-words leading-[1.05]"
           >
-            <span className="relative z-10">Aço inox que transforma{" "}
-            <em className="italic text-paper/70">projetos</em> em referência.</span>
+            <span className="relative z-10">Soluções industriais em aço inox desenvolvidas para a realidade da sua <em className="italic text-paper/70">operação</em>.</span>
           </motion.h1>
 
           <motion.div
@@ -199,22 +198,23 @@ function Hero() {
             className="col-span-12 mt-8 flex flex-col items-start justify-between gap-6 md:col-span-12 md:flex-row md:items-end"
           >
             <p className="max-w-md text-paper/80 text-base leading-relaxed md:text-lg">
-              Engenharia, fabricação e instalação de soluções completas em aço
-              inox para os ambientes mais exigentes do país.
+              Analisamos sua necessidade, projetamos, fabricamos e instalamos
+              equipamentos personalizados que aumentam a eficiência, a segurança
+              e a confiabilidade dos seus processos.
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 w-full sm:w-auto">
               <a
                 href="#contato"
                 className="laser-button inline-flex items-center justify-center gap-3 bg-brand px-6 py-4 font-mono text-[11px] tracking-[0.2em] uppercase text-onbrand transition-all hover:text-onbrand text-center shadow-lg"
               >
-                Solicitar orçamento
+                Solicitar análise técnica
                 <span className="transition-transform group-hover:translate-x-1">→</span>
               </a>
               <a
                 href="#projetos"
                 className="laser-button-dark inline-flex items-center justify-center gap-3 border border-paper/40 px-6 py-4 font-mono text-[11px] tracking-[0.2em] uppercase text-paper transition-all hover:border-paper hover:bg-paper/10 text-center"
               >
-                Conheça nossos projetos
+                Ver projetos executados
               </a>
             </div>
           </motion.div>
@@ -226,7 +226,7 @@ function Hero() {
         <div className="mx-auto grid max-w-[1600px] grid-cols-2 gap-px bg-paper/15 md:grid-cols-4">
           {[
             ["25+", "Anos de experiência"],
-            ["2.400+", "Projetos entregues"],
+            ["Mais de 2.400", "Soluções entregues"],
             ["AISI 304/430", "Aço certificado"],
             ["BR", "Atendemos todo o território nacional"],
           ].map(([n, l]) => (
@@ -305,25 +305,31 @@ function Manifesto() {
       <div className="relative mx-auto grid max-w-[1600px] grid-cols-12 gap-y-10 md:gap-6 z-10">
         <div className="col-span-12 md:col-span-5">
           <span className="eyebrow text-brand">— 01 / QUEM SOMOS</span>
-          <h2 className="serif mt-6 text-paper text-[clamp(1.5rem,3vw,3.5rem)] leading-[1.1] break-words">
-            SOMOS UMA ORGANIZAÇÃO COM MAIS DE 25 ANOS DE EXPERIÊNCIA NA FABRICAÇÃO E DESENVOLVIMENTO DE EQUIPAMENTOS E ARTEFATOS EM AÇO INOXIDÁVEL.
+          <h2 className="serif mt-6 text-paper text-[clamp(1.2rem,2.4vw,2.8rem)] leading-[1.2] break-words">
+            Quem é a MetalBoa? Projetamos, fabricamos e instalamos equipamentos industriais
+            em aço inox sob medida para operações que exigem desempenho, segurança e durabilidade.
           </h2>
           <p className="mt-8 text-paper/80 leading-relaxed font-semibold">
-            Com qualidade e eficiência atendemos parceiros e clientes em todo o Brasil. Nossa sede está localizada na cidade de Vespasiano, região metropolitana de Belo Horizonte, onde com nossa equipe de profissionais ajudamos a realizar os sonhos e satisfazer as necessidades de pessoas ou empresas que nos procuram com projetos ou ideias a serem construídas com alto nível de qualidade e confiabilidade.
+            Há mais de 25 anos desenvolvemos soluções industriais em aço inox para empresas que exigem
+            precisão, durabilidade e confiabilidade. Cada projeto nasce da análise da necessidade do cliente.
+            Nossa equipe desenvolve a solução, fabrica com qualidade e realiza a instalação, garantindo
+            desempenho e longa vida útil.
           </p>
         </div>
         <div className="col-span-12 md:col-span-6 md:col-start-7 flex flex-col gap-10 mt-10 md:mt-0">
-          <div>
-            <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-brand mb-3">MISSÃO</div>
-            <p className="text-paper/80 leading-relaxed uppercase text-sm font-semibold">ATENDER AOS DESEJOS DE PESSOAS E OU ORGANIZAÇÕES QUE NECESSITEM DE EQUIPAMENTOS ROBUSTOS E COM ALTO NÍVEL DE QUALIDADE, TRAZENDO SATISFAÇÃO, PRATICIDADE E LUCRATIVIDADE PARA SUA DEMANDA DE FORMA SUSTENTÁVEL.</p>
-          </div>
-          <div className="border-t border-paper/15 pt-10">
-            <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-brand mb-3">VISÃO</div>
-            <p className="text-paper/80 leading-relaxed uppercase text-sm font-semibold">SER REFERÊNCIA NO MERCADO QUE ATUAMOS EM NOSSO ESTADO DE ORIGEM NO PERÍODO DE TRÊS ANOS, SEMPRE CONTANDO COM O APOIO DE NOSSOS COLABORADORES, PARCEIROS ATUAIS E DOS QUE AINDA FARÃO PARTE DE NOSSA JORNADA.</p>
-          </div>
-          <div className="border-t border-paper/15 pt-10">
-            <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-brand mb-3">VALORES</div>
-            <p className="text-paper/80 leading-relaxed uppercase text-sm font-semibold">NÃO ABRIMOS MÃO DA QUALIDADE DE NOSSOS PRODUTOS VISANDO A SEGURANÇA E SATISFAÇÃO DE NOSSOS PARCEIROS. COMPROMISSO, ÉTICA E HONESTIDADE, NOS MANTÉM ÁVIDOS NA BUSCA POR NOSSAS METAS E OBJETIVOS. RESPEITO POR NOSSOS CLIENTES, FORNECEDORES E TAMBÉM CONCORRENTES, QUE JUNTOS A NÓS SÃO A FORÇA MOTRIZ DESTA ORGANIZAÇÃO.</p>
+          <div className="p-8 border border-paper/10 bg-paper/5">
+             <h3 className="serif text-paper text-2xl mb-4">Competência técnica focada em resultados.</h3>
+             <p className="text-paper/70 leading-relaxed">
+               Nós sabemos que o seu maior desafio não é comprar aço, mas sim garantir que sua operação
+               funcione sem interrupções. Nossa análise técnica garante que cada equipamento fabricado pela MetalBoa
+               seja a resposta exata para a necessidade do seu processo produtivo.
+             </p>
+             <a
+                href="#contato"
+                className="mt-8 inline-flex items-center justify-center gap-3 border border-paper/40 px-6 py-4 font-mono text-[11px] tracking-[0.2em] uppercase text-paper transition-all hover:border-paper hover:bg-paper/10"
+              >
+                Solicitar análise técnica
+              </a>
           </div>
         </div>
       </div>
@@ -850,7 +856,7 @@ function CTA() {
                 </span>
               </a>
               <a
-                href="https://wa.me/5531971775866?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20projeto%20em%20inox."
+                href="https://wa.me/5531971775866?text=Olá,%20gostaria%20de%20uma%20análise%20técnica%20para%20projeto%20em%20inox."
                 className="group flex items-center justify-between border-b border-ink/30 pb-4 transition-colors hover:border-ink"
               >
                 <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-ink-soft">
@@ -893,7 +899,7 @@ function CTA() {
             >
               <div className="pointer-events-none absolute -inset-px opacity-0 transition duration-300 group-hover:opacity-100 hidden md:block" style={{ background: 'radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.08), transparent 40%)' }} />
               <div className="relative z-10">
-                <h3 className="serif text-3xl mb-8">Solicite um orçamento</h3>
+                <h3 className="serif text-3xl mb-8">Solicite uma análise técnica</h3>
                 <form className="flex flex-col gap-6" onSubmit={(e) => e.preventDefault()}>
                 <div>
                   <label className="font-mono text-[11px] tracking-[0.2em] uppercase text-paper/70 block mb-2">Nome Completo</label>
@@ -1036,7 +1042,7 @@ function FloatingActions() {
         <a href="https://maps.app.goo.gl/search/R.+S%C3%A3o+Paulo,+229+-+Celvia,+Vespasiano+-+MG,+33200-608" title="Localização" target="_blank" rel="noreferrer" className="bg-[#333333] hover:bg-[#222222] text-white p-3 rounded-l-md shadow-[0_4px_12px_rgba(0,0,0,0.3)] transition-transform hover:-translate-x-1 flex items-center justify-center mt-1 border border-[#444] border-r-0">
           <MapPin className="w-5 h-5" />
         </a>
-        <a href="#formulario" title="Orçamento" className="bg-[#333333] hover:bg-[#222222] text-white p-3 rounded-l-md shadow-[0_4px_12px_rgba(0,0,0,0.3)] transition-transform hover:-translate-x-1 flex items-center justify-center border border-[#444] border-r-0">
+        <a href="#formulario" title="Análise Técnica" className="bg-[#333333] hover:bg-[#222222] text-white p-3 rounded-l-md shadow-[0_4px_12px_rgba(0,0,0,0.3)] transition-transform hover:-translate-x-1 flex items-center justify-center border border-[#444] border-r-0">
           <Wrench className="w-5 h-5" />
         </a>
         <a href="https://www.instagram.com/metalurgica.lisboa/" title="Instagram" target="_blank" rel="noreferrer" className="bg-[#333333] hover:bg-[#222222] text-white p-3 rounded-l-md shadow-[0_4px_12px_rgba(0,0,0,0.3)] transition-transform hover:-translate-x-1 flex items-center justify-center border border-[#444] border-r-0">
