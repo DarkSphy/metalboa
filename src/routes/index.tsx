@@ -278,6 +278,7 @@ function Clients() {
     <SingleLogo key="encel" src="/encel.jpg" />,
     <SingleLogo key="als" src="/als.jpg" />,
     <SingleLogo key="panela" src="/panela.jpg" />,
+    <SingleLogo key="ormimaq" src="/ormimaq.jpg" />,
     <SingleLogo key="goncalo" src="/goncalo.jpg" />,
     <SingleLogo key="gol" src="/gol.jpg" />
   ];
@@ -591,6 +592,66 @@ function Projects() {
       desc: "Bancadas e pias sob medida",
       aspect: "aspect-[4/3]",
     },
+    {
+      src: "/projeto-3d-5.jpg",
+      title: "Linha de Cocção",
+      desc: "Distribuição técnica de coifas e bancadas",
+      aspect: "aspect-[16/9]",
+    },
+    {
+      src: "/projeto-3d-6.jpg",
+      title: "Cozinha Industrial",
+      desc: "Fluxo completo para operação profissional",
+      aspect: "aspect-[16/9]",
+    },
+    {
+      src: "/projeto-3d-7.jpg",
+      title: "Área de Exaustão",
+      desc: "Dutos e captação dimensionados em 3D",
+      aspect: "aspect-[16/9]",
+    },
+    {
+      src: "/projeto-3d-8.jpg",
+      title: "Sistema de Coifa",
+      desc: "Conjunto de ventilação para cocção",
+      aspect: "aspect-[16/9]",
+    },
+    {
+      src: "/projeto-3d-9.jpg",
+      title: "Instalação em Alvenaria",
+      desc: "Integração entre inox, dutos e ambiente",
+      aspect: "aspect-[16/9]",
+    },
+    {
+      src: "/projeto-3d-10.jpg",
+      title: "Layout Técnico",
+      desc: "Modelagem para compatibilização de obra",
+      aspect: "aspect-[16/9]",
+    },
+    {
+      src: "/projeto-3d-11.jpg",
+      title: "Cozinha com Cobertura",
+      desc: "Planejamento de área operacional coberta",
+      aspect: "aspect-[16/9]",
+    },
+    {
+      src: "/projeto-3d-12.jpg",
+      title: "Módulos de Cocção",
+      desc: "Equipamentos alinhados ao fluxo de produção",
+      aspect: "aspect-[16/9]",
+    },
+    {
+      src: "/projeto-3d-13.jpg",
+      title: "Rede de Dutos",
+      desc: "Distribuição superior para exaustão industrial",
+      aspect: "aspect-[16/9]",
+    },
+    {
+      src: "/projeto-3d-14.jpg",
+      title: "Planta Técnica 3D",
+      desc: "Vista geral para execução em aço inox",
+      aspect: "aspect-[16/9]",
+    },
   ];
 
   return (
@@ -612,7 +673,7 @@ function Projects() {
 
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
           <div className="flex flex-col gap-6 md:gap-8">
-            {images.slice(0, 2).map((img, i) => (
+            {images.filter((_, i) => i % 2 === 0).map((img, i) => (
               <motion.figure
                 key={i}
                 initial={{ opacity: 0, y: 30 }}
@@ -649,7 +710,7 @@ function Projects() {
           </div>
 
           <div className="flex flex-col gap-6 md:gap-8 md:mt-32">
-            {images.slice(2, 4).map((img, i) => (
+            {images.filter((_, i) => i % 2 === 1).map((img, i) => (
               <motion.figure
                 key={i}
                 initial={{ opacity: 0, y: 30 }}
