@@ -188,7 +188,7 @@ function Hero() {
             transition={{ duration: 1.1, delay: 0.15, ease: [0.2, 0.8, 0.2, 1] }}
             className="serif col-span-12 text-paper text-[clamp(1.8rem,7.5vw,7.5rem)] md:col-span-10 relative overflow-hidden pb-4 break-words leading-[1.05]"
           >
-            <span className="relative z-10">Soluções industriais em aço inox desenvolvidas para a realidade da sua <em className="italic text-paper/70">operação</em>.</span>
+            <span className="relative z-10">Projetamos, fabricamos e instalamos soluções em aço inox sob medida para a sua <em className="italic text-paper/70">operação</em>.</span>
           </motion.h1>
 
           <motion.div
@@ -198,9 +198,9 @@ function Hero() {
             className="col-span-12 mt-8 flex flex-col items-start justify-between gap-6 md:col-span-12 md:flex-row md:items-end"
           >
             <p className="max-w-md text-paper/80 text-base leading-relaxed md:text-lg">
-              Analisamos sua necessidade, projetamos, fabricamos e instalamos
-              equipamentos personalizados que aumentam a eficiência, a segurança
-              e a confiabilidade dos seus processos.
+              Analisamos a necessidade da sua empresa, desenvolvemos o projeto, fabricamos com precisão e
+              realizamos a instalação, entregando equipamentos em aço inox que aumentam a eficiência, a segurança
+              e a durabilidade dos seus processos.
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 w-full sm:w-auto">
               <a
@@ -1041,7 +1041,7 @@ function Footer() {
               <span className="font-mono text-[11px] tracking-[0.22em]">METALBOA</span>
             </div>
             <p className="serif mt-8 max-w-md text-paper/80 text-xl">
-              Engenharia em aço inox para os ambientes mais exigentes do país.
+              Fabricação e instalação de soluções completas em aço inox para os ambientes mais exigentes do país.
             </p>
           </div>
           <div className="col-span-6 md:col-span-2 md:col-start-7">
