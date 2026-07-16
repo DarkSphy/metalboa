@@ -522,7 +522,7 @@ function Process() {
         <div className="col-span-12 md:col-span-6">
           <div className="sticky top-0 h-[60vh] md:h-screen">
             <img
-              src={procCutting}
+              src="/etapas.jpg"
               alt="Corte a laser de chapa inox"
               width={1600}
               height={1100}
