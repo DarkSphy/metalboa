@@ -344,7 +344,7 @@ function Factory() {
         <div className="relative col-span-12 md:col-span-7 overflow-hidden">
           <motion.div className="mask-reveal-layer" initial={{ x: 0 }} whileInView={{ x: "100%" }} transition={{ duration: 1, delay: 0.1, ease: [0.2, 0.8, 0.2, 1] }} viewport={{ once: true }} />
           <img
-            src={factoryFloor}
+            src="https://i.postimg.cc/Bvpxhhtf/Chat-GPT-Image-16-de-jul-de-2026-09-09-55.png"
             alt="Fábrica MetalBoa"
             width={1920}
             height={1200}
