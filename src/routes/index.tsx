@@ -510,14 +510,10 @@ function Segments() {
 
 function Process() {
   const steps = [
-    ["Planejamento", "Visita técnica, levantamento e briefing com sua equipe."],
-    ["Projeto", "Desenho 2D e 3D, especificação de chapa e acabamento."],
-    ["Corte", "Corte preciso executado sob medida para cada necessidade."],
-    ["Dobra", "Dobra executada com alto padrão de qualidade para garantir o encaixe perfeito."],
-    ["Soldagem", "TIG em atmosfera de argônio, junta contínua e alisada."],
-    ["Acabamento", "Escovação, polimento e inspeção peça por peça."],
-    ["Entrega", "Logística própria com proteção dedicada para inox."],
-    ["Instalação", "Equipe MetalBoa no canteiro, do nivelamento ao teste."],
+    ["Diagnóstico", "Entendemos sua operação."],
+    ["Projeto", "Desenvolvemos a solução."],
+    ["Fabricação", "Produção própria."],
+    ["Instalação", "Entrega pronta para operar."],
   ];
 
   return (
@@ -538,7 +534,7 @@ function Process() {
         <div className="col-span-12 px-6 py-24 md:col-span-6 md:px-16 md:py-32">
           <span className="eyebrow">— 05 / Como fabricamos</span>
           <h2 className="serif mt-6 text-ink text-[clamp(2.2rem,4vw,4rem)]">
-            Oito etapas. <em className="italic text-brand">Zero atalhos.</em>
+            Como trabalhamos. <em className="italic text-brand">Zero atalhos.</em>
           </h2>
           <ol className="mt-16 space-y-px bg-rule">
             {steps.map(([t, d], i) => (
