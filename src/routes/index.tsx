@@ -18,17 +18,17 @@ import procFinishing from "@/assets/process-finishing.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "MetalBoa — Engenharia em aço inox para projetos profissionais" },
+      { title: "Projetamos, fabricamos e instalamos soluções em aço inox sob" },
       {
         name: "description",
         content:
           "Fabricamos soluções completas em aço inox para restaurantes, hospitais, hotéis, laboratórios e indústrias. Projeto, fabricação e instalação sob medida.",
       },
-      { property: "og:title", content: "MetalBoa — Engenharia em aço inox" },
+      { property: "og:title", content: "Projetamos, fabricamos e instalamos soluções em aço inox sob" },
       {
         property: "og:description",
         content:
-          "Soluções completas em aço inox para projetos profissionais. Fabricação própria com precisão de engenharia.",
+          "Fabricamos soluções completas em aço inox para restaurantes, hospitais, hotéis, laboratórios e indústrias. Projeto, fabricação e instalação sob medida.",
       },
       { property: "og:image", content: heroWelding },
       { name: "twitter:image", content: heroWelding },

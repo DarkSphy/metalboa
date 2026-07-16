@@ -77,24 +77,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "MetalBoa — Aço inox para projetos profissionais" },
+      { title: "Projetamos, fabricamos e instalamos soluções em aço inox sob" },
       {
         name: "description",
         content:
-          "Fábrica especializada em soluções completas em aço inox para restaurantes, hospitais, hotéis, laboratórios e indústrias. Projeto, fabricação própria e instalação.",
+          "Fabricamos soluções completas em aço inox para restaurantes, hospitais, hotéis, laboratórios e indústrias. Projeto, fabricação e instalação sob medida.",
       },
-      { property: "og:title", content: "MetalBoa — Aço inox para projetos profissionais" },
+      { property: "og:title", content: "Projetamos, fabricamos e instalamos soluções em aço inox sob" },
       {
         property: "og:description",
         content:
-          "Soluções completas em aço inox para projetos profissionais. Fabricação própria com precisão de engenharia.",
+          "Fabricamos soluções completas em aço inox para restaurantes, hospitais, hotéis, laboratórios e indústrias. Projeto, fabricação e instalação sob medida.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "MetalBoa — Aço inox para projetos profissionais" },
-      { name: "description", content: "Engenharia, fabricação e instalação de soluções em aço inox para projetos de alto padrão. Mais de 25 anos de experiência, fabricação própria." },
-      { property: "og:description", content: "Engenharia, fabricação e instalação de soluções em aço inox para projetos de alto padrão. Mais de 25 anos de experiência, fabricação própria." },
-      { name: "twitter:description", content: "Engenharia, fabricação e instalação de soluções em aço inox para projetos de alto padrão. Mais de 25 anos de experiência, fabricação própria." },
+      { name: "twitter:title", content: "Projetamos, fabricamos e instalamos soluções em aço inox sob" },
+      { name: "description", content: "Fabricamos soluções completas em aço inox para restaurantes, hospitais, hotéis, laboratórios e indústrias. Projeto, fabricação e instalação sob medida." },
+      { property: "og:description", content: "Fabricamos soluções completas em aço inox para restaurantes, hospitais, hotéis, laboratórios e indústrias. Projeto, fabricação e instalação sob medida." },
+      { name: "twitter:description", content: "Fabricamos soluções completas em aço inox para restaurantes, hospitais, hotéis, laboratórios e indústrias. Projeto, fabricação e instalação sob medida." },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/oxVc2daSBoYzI2Q8t1we28ZHRNv2/social-images/social-1782652339373-ChatGPT_Image_28_de_jun._de_2026,_10_11_29.webp" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/oxVc2daSBoYzI2Q8t1we28ZHRNv2/social-images/social-1782652339373-ChatGPT_Image_28_de_jun._de_2026,_10_11_29.webp" },
     ],
