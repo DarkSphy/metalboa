@@ -73,6 +73,7 @@ function HeaterBanner() {
           >
             Conhecer o aquecedor <span aria-hidden="true">→</span>
           </a>
+          <a href="#catalogo" className="mt-4 w-fit text-sm font-semibold text-brand hover:underline">Explorar produtos ↓</a>
         </div>
         <div className="flex min-w-0 flex-col justify-center border-t border-rule bg-white px-6 py-6 sm:px-10 lg:border-l lg:border-t-0">
           <figure>
