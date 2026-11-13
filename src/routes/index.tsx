@@ -55,7 +55,6 @@ function Header() {
 
   const nav = [
     { label: "Fábrica", href: "#fabrica" },
-    { label: "Soluções", href: "#projetos" },
     { label: "Segmentos", href: "#segmentos" },
     { label: "Processo", href: "#processo" },
     { label: "Contato", href: "#contato" },
@@ -74,7 +73,7 @@ function Header() {
           />
         </a>
         <nav aria-label="Projetos sob medida" className="hidden flex-col items-start gap-2 lg:flex">
-          <span className="text-sm font-semibold text-ink">Projetos sob medida</span>
+          <a href="#projetos" className="inline-flex items-center gap-2 border-l-2 border-brand pl-2 text-base font-semibold text-brand hover:underline">Projetos sob medida <span aria-hidden="true">↓</span></a>
           <div className="flex items-center gap-3 xl:gap-6">
             {nav.map((n) => (
               <a
@@ -108,7 +107,7 @@ function Header() {
       >
         <div className="flex justify-center border-b border-rule p-5"><CatalogLink onClick={() => setIsMobileMenuOpen(false)} /></div>
         <nav aria-label="Projetos sob medida" className="flex flex-col items-center justify-center gap-6 px-6 py-8">
-          <span className="text-sm font-semibold text-ink">Projetos sob medida</span>
+          <a href="#projetos" onClick={() => setIsMobileMenuOpen(false)} className="inline-flex items-center gap-2 border-l-2 border-brand pl-2 text-base font-semibold text-brand hover:underline">Projetos sob medida <span aria-hidden="true">↓</span></a>
           {nav.map((n) => (
             <a
               key={n.href}
@@ -146,7 +145,7 @@ function HeaterBanner() {
   const photo = heaterPhotos[selected];
 
   return (
-    <section id="top" aria-labelledby="heater-title" className="relative border-b border-rule bg-paper pt-20 lg:pt-24">
+    <section aria-labelledby="heater-title" className="relative border-b border-rule bg-paper">
       <div className="mx-auto grid max-w-[1600px] items-stretch lg:grid-cols-[0.85fr_1.15fr]">
         <div className="flex flex-col justify-center px-6 py-10 sm:px-12 lg:py-16">
           <p className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-brand">
@@ -219,7 +218,7 @@ function Hero() {
   const opacity = useTransform(scrollYProgress, [0, 1], [1, 0.3]);
 
   return (
-    <section ref={ref} className="relative min-h-[100svh] overflow-hidden bg-ink flex flex-col">
+    <section ref={ref} id="top" className="relative min-h-[100svh] overflow-hidden bg-ink flex flex-col">
       <motion.div
         className="absolute top-0 w-[80vw] md:w-32 h-[200%] bg-white/10 blur-[40px] -rotate-45 z-20 pointer-events-none"
         initial={{ left: "-100%" }}
@@ -721,7 +720,7 @@ function Projects() {
   ];
 
   return (
-    <section id="projetos" className="bg-paper px-6 py-32 md:px-12 md:py-48">
+    <section id="projetos" className="scroll-mt-20 lg:scroll-mt-24 bg-paper px-6 py-32 md:px-12 md:py-48">
       <div className="mx-auto max-w-[1600px]">
         <div className="grid grid-cols-12 items-end gap-6 border-b border-rule pb-10">
           <div className="col-span-12 md:col-span-8">
@@ -1232,7 +1231,6 @@ function Index() {
         <BlueprintLines />
         <Header />
         <FloatingActions />
-        <HeaterBanner />
         <Hero />
         <Clients />
         <Manifesto />
@@ -1241,6 +1239,7 @@ function Index() {
         <Segments />
         <Process />
         <Projects />
+        <HeaterBanner />
         <ProductCatalog />
         <Differentials />
         <Testimonial />
