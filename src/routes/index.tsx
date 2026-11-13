@@ -15,7 +15,7 @@ import segLab from "@/assets/segment-lab.jpg";
 import procCutting from "@/assets/process-cutting.jpg";
 import procFinishing from "@/assets/process-finishing.jpg";
 
-const catalogUrl = "/produtos";
+const catalogUrl = "https://metalboa-steel-showcase.lovable.app/";
 
 export const Route = createFileRoute("/")({
   head: () => ({
