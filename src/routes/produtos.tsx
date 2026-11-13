@@ -1,3 +1,4 @@
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import factoryPhoto from "@/assets/factory-floor.jpg";
 import { heaterPhotos } from "@/components/heater-photos";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -131,7 +132,7 @@ const productPageCopy: Record<string, { text: string; points: string[] }> = {
   },
   "estantes-inox": {
     text: "Prateleiras em aço inox para organização e armazenamento em cozinhas domésticas e profissionais, restaurantes, lanchonetes e outros ambientes comerciais. Há opções lisas e gradeadas, em diferentes configurações.",
-    points: ["Opções lisas e gradeadas", "Configurações com 3, 4 ou 6 prateleiras", "Medidas variam conforme o modelo"],
+    points: ["Opções lisas e gradeadas", "Configurações com 3, 4 ou 6 prateleiras", "Linha lisa MLEI 30 · 98, 148 ou 198 × 90 × 30 cm, conforme o número de prateleiras", "Linha lisa MLEI 42 · 98, 148 ou 198 × 90 × 40 cm, conforme o número de prateleiras"],
   },
   pasteleira: {
     text: "Equipamento para preparo de frituras com tacho removível, que facilita a limpeza e a troca de óleo. Conforme o modelo, acompanha prateleiras em aço inox, escorredor, tacho esmaltado, queimador a gás e conjunto de mangueira, registro e abraçadeiras para alta pressão.",
@@ -139,7 +140,7 @@ const productPageCopy: Record<string, { text: string; points: string[] }> = {
   },
   "escorredor-de-fritura": {
     text: "Escorredor em aço inox para drenar o óleo após a fritura e manter a área de preparo mais organizada. A MetalBoa também fabrica este produto sob medida.",
-    points: ["Construção em aço inox", "Pode ser fabricado sob medida", "Consulte dimensões e opções"],
+    points: ["Construção em aço inox", "Pode ser fabricado sob medida", "O óleo pode ser recolhido na bandeja ou direcionado para um recipiente separado"],
   },
   "forma-de-gelo": {
     text: "Forma em aço inox para produção de barras de gelo de 10 kg ou 25 kg. Também pode ser fabricada em outros tamanhos, conforme o projeto do cliente. As soldas são feitas pelo processo TIG e as formas são testadas contra vazamento.",
@@ -177,18 +178,19 @@ function ProductsPage() {
       <HeaterBanner />
       <section id="catalogo" className="mx-auto max-w-[1600px] scroll-mt-36 px-6 py-12 md:px-12">
         <h1 className="serif text-4xl md:text-5xl">Catálogo de produtos</h1>
-        <div className="my-6 flex flex-wrap items-end gap-4 border-b border-rule pb-6">
+        <div className="my-6 flex flex-wrap items-end gap-4 border border-rule bg-brand-soft p-5">
           <label className="grid min-w-0 flex-1 basis-56 gap-2 text-sm font-semibold">
             Buscar produto
             <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Ex.: bancada inox" className="w-full border border-rule bg-white px-4 py-3" />
           </label>
-          <label className="grid gap-2 text-sm font-semibold">
-            Categoria
-            <select value={category} onChange={(event) => setCategory(event.target.value)} className="border border-rule bg-white px-4 py-3">
-              <option value="todos">Todas as categorias</option>
-              {Object.entries(categories).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-            </select>
-          </label>
+          <div role="group" aria-label="Categorias" className="flex flex-wrap gap-2">
+            {Object.entries({ todos: "Todos", ...categories }).map(([value, label]) => (
+              <button key={value} type="button" aria-pressed={category === value} onClick={() => setCategory(value)}
+                className="border border-rule bg-white px-4 py-3 text-sm font-semibold hover:border-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white">
+                {label}
+              </button>
+            ))}
+          </div>
           <button type="button" onClick={() => { setQuery(""); setCategory("todos"); }} className="px-2 py-3 text-sm font-semibold text-brand">Limpar filtros</button>
         </div>
         <p role="status" className="mb-5 text-sm text-ink-soft">{filtered.length ? `${filtered.length} produto(s)` : "Nenhum produto encontrado."}</p>
@@ -199,20 +201,34 @@ function ProductsPage() {
             const specs = productPageCopy[slug];
             const message = `Olá! Gostaria de uma cotação de ${name}${heater ? ` para ${capacity} marmitas` : ""}.`;
             return (
-              <article key={slug} id={slug} className="flex scroll-mt-40 flex-col border border-rule bg-white">
+              <article key={slug} id={slug} className="flex scroll-mt-40 flex-col overflow-hidden rounded-sm border border-rule bg-white">
                 <div className="grid aspect-[4/3] place-items-center overflow-hidden bg-white p-4">
                   {image ? <img src={image} alt={name} loading="lazy" className="h-full w-full object-contain" /> : <span className="text-sm text-ink-soft">Foto indisponível</span>}
                 </div>
                 <div className="flex flex-1 flex-col gap-3 border-t border-rule p-5">
                   <span className="text-xs text-ink-soft">{categories[category]}</span>
                   <h2 className="serif text-2xl">{name}</h2>
-                  <details className="text-sm text-ink-soft">
-                    <summary className="cursor-pointer font-semibold text-ink">Informações do produto</summary>
-                    <p className="mt-2">{specs?.text ?? (heater
-                      ? "Aquecedor compacto com termostato, ligação à bateria do veículo e instalação sem cortes ou adaptações. Acompanha guia de instalação."
-                      : "Consulte nossa equipe para confirmar medidas, materiais e disponibilidade.")}</p>
-                    {specs && <ul className="mt-2 list-disc space-y-1 pl-5">{specs.points.map((point) => <li key={point}>{point}</li>)}</ul>}
-                  </details>
+                  {(heater || specs?.points[0]) && <p className="text-sm font-medium text-brand">{heater ? "4 ou 6 marmitas" : specs?.points[0]}</p>}
+                  {!heater && specs && (
+                    <Dialog>
+                      <DialogTrigger asChild>
+                        <button type="button" className="w-fit text-sm font-semibold text-brand hover:underline">Ver ficha técnica →</button>
+                      </DialogTrigger>
+                      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-4xl">
+                        <DialogTitle className="serif text-3xl">{name}</DialogTitle>
+                        <div className="grid gap-6 sm:grid-cols-2">
+                          {image && <img src={image} alt={name} className="aspect-square w-full bg-white object-contain" />}
+                          <div>
+                            <DialogDescription>{specs.text}</DialogDescription>
+                            <ul className="my-4 divide-y divide-rule border-y border-rule text-sm">
+                              {specs.points.map((point) => <li key={point} className="py-2">{point}</li>)}
+                            </ul>
+                            <a href={`https://wa.me/5531971775866?text=${encodeURIComponent(message)}`} className="inline-flex bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-deep">Pedir cotação ↗</a>
+                          </div>
+                        </div>
+                      </DialogContent>
+                    </Dialog>
+                  )}
                   {heater && <Link to="/produtos/aquecedor-de-marmitas-veicular" className="text-sm font-semibold text-brand hover:underline">Ver ficha completa →</Link>}
                   {heater && (
                     <label className="grid gap-2 text-sm">
@@ -222,7 +238,7 @@ function ProductsPage() {
                       </select>
                     </label>
                   )}
-                  <a href={`https://wa.me/5531971775866?text=${encodeURIComponent(message)}`} className="mt-auto w-fit py-2 text-sm font-semibold text-brand hover:underline">Pedir cotação ↗</a>
+                  <a href={`https://wa.me/5531971775866?text=${encodeURIComponent(message)}`} className="mt-auto inline-flex w-fit bg-brand px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-deep">Pedir cotação ↗</a>
                 </div>
               </article>
             );

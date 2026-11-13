@@ -148,14 +148,14 @@ function Hero() {
       />
       <motion.div style={{ y, opacity }} className="absolute inset-0">
         <img
-          src={heroWelding}
-          alt="Soldagem de precisão em aço inox"
+          src={kitchenRestaurant}
+          alt="Cozinha profissional equipada em aço inox"
           width={1920}
           height={1280}
           className="h-full w-full object-cover"
           fetchPriority="high"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/20 to-ink/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/65 via-ink/50 to-ink/90" />
       </motion.div>
 
       <div className="relative z-10 flex flex-1 flex-col justify-between px-6 pb-48 pt-48 md:px-12 md:pb-32 md:pt-56">
@@ -178,7 +178,7 @@ function Hero() {
             transition={{ duration: 1.1, delay: 0.15, ease: [0.2, 0.8, 0.2, 1] }}
             className="serif col-span-12 text-paper text-[clamp(1.8rem,7.5vw,7.5rem)] md:col-span-10 relative overflow-hidden pb-4 break-words leading-[1.05]"
           >
-            <span className="relative z-10">Projetamos, fabricamos e instalamos soluções em aço inox sob medida para a sua <em className="italic text-paper/70">operação</em>.</span>
+            <span className="relative z-10">Projetos em aço inox <em className="italic text-paper/80">sob medida.</em></span>
           </motion.h1>
 
           <motion.div
@@ -204,7 +204,7 @@ function Hero() {
                 href="#projetos"
                 className="laser-button-dark inline-flex items-center justify-center gap-3 border border-paper/40 px-6 py-4 font-mono text-[11px] tracking-[0.2em] uppercase text-paper transition-all hover:border-paper hover:bg-paper/10 text-center"
               >
-                Ver projetos executados
+                Ver projetos
               </a>
             </div>
           </motion.div>
@@ -500,53 +500,26 @@ function Segments() {
 
 function Process() {
   const steps = [
-    ["Diagnóstico", "Entendemos sua operação."],
-    ["Projeto", "Desenvolvemos a solução."],
-    ["Fabricação", "Produção própria."],
-    ["Instalação", "Entrega pronta para operar."],
+    { title: "Projeto", description: "Entendemos a operação e desenvolvemos o layout para o espaço.", image: "/projeto-3d-2.jpg", alt: "Modelagem de cozinha profissional" },
+    { title: "Fabricação", description: "Produzimos as peças na nossa fábrica e cuidamos do acabamento.", image: procCutting, alt: "Etapa de corte na fabricação" },
+    { title: "Instalação", description: "Montamos os equipamentos no local e conferimos o encaixe.", image: kitchenRestaurant, alt: "Cozinha profissional equipada" },
   ];
 
   return (
-    <section id="processo" className="relative bg-paper">
-      <div className="relative grid grid-cols-12">
-        <div className="col-span-12 md:col-span-6">
-          <div className="sticky top-0 h-[60vh] md:h-screen">
-            <img
-              src="/etapas.jpg"
-              alt="Corte a laser de chapa inox"
-              width={1600}
-              height={1100}
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
-          </div>
-        </div>
-        <div className="col-span-12 px-6 py-24 md:col-span-6 md:px-16 md:py-32">
-          <span className="eyebrow">— 05 / Como fabricamos</span>
-          <h2 className="serif mt-6 text-ink text-[clamp(2.2rem,4vw,4rem)]">
-            Como trabalhamos. <em className="italic text-brand">Zero atalhos.</em>
-          </h2>
-          <ol className="mt-16 space-y-px bg-rule">
-            {steps.map(([t, d], i) => (
-              <motion.li
-                key={t}
-                initial={{ opacity: 0, x: 10 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.04 }}
-                className="group flex items-start gap-6 bg-paper py-6"
-              >
-                <span className="font-mono text-[11px] tracking-[0.15em] text-brand pt-1">
-                  0{i + 1}
-                </span>
-                <div className="flex-1">
-                  <div className="serif text-ink text-2xl md:text-3xl">{t}</div>
-                  <p className="mt-2 text-sm text-ink-soft leading-relaxed">{d}</p>
-                </div>
-              </motion.li>
-            ))}
-          </ol>
-        </div>
+    <section id="processo" className="scroll-mt-24 border-y border-rule bg-white px-6 py-16 md:px-12 md:py-24">
+      <div className="mx-auto max-w-[1600px]">
+        <h2 className="serif text-4xl md:text-6xl">Do projeto à instalação</h2>
+        <ol className="mt-8 grid gap-6 md:grid-cols-3">
+          {steps.map((step, index) => (
+            <li key={step.title} className="overflow-hidden border border-rule bg-paper">
+              <img src={step.image} alt={step.alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              <div className="p-6">
+                <h3 className="serif text-3xl"><span className="mr-3 font-mono text-sm text-brand">0{index + 1}</span>{step.title}</h3>
+                <p className="mt-3 text-ink-soft">{step.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -678,8 +651,8 @@ function Projects() {
           <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {visible.map((image, index) => (
               <DialogTrigger key={image.src} asChild>
-                <button type="button" onClick={() => setSelected(index)} className="group overflow-hidden border border-rule bg-white text-left hover:border-brand">
-                  <img src={image.src} alt="" loading="lazy" className="aspect-video w-full bg-white object-contain" />
+                <button type="button" onClick={() => setSelected(index)} className={`group overflow-hidden border border-rule bg-white text-left hover:border-brand ${index === 0 ? "md:col-span-2" : ""}`}>
+                  <img src={image.src} alt="" loading="lazy" className="aspect-video max-h-[480px] w-full bg-paper object-contain" />
                   <span className="block border-t border-rule p-5">
                     <span className="serif block text-2xl text-ink group-hover:text-brand">{image.title}</span>
                     <span className="mt-1 block text-sm text-ink-soft">{image.desc}</span>
