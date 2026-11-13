@@ -3,7 +3,6 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { Star, MapPin, Wrench, Instagram, MessageCircle, ChevronLeft, ChevronRight, Menu, X } from "lucide-react";
 
-import logoAsset from "@/assets/metalboa-logo.png.asset.json";
 import heroWelding from "@/assets/hero-welding.jpg";
 import kitchenRestaurant from "@/assets/kitchen-restaurant.jpg";
 import factoryFloor from "@/assets/factory-floor.jpg";
@@ -14,6 +13,8 @@ import segHotel from "@/assets/segment-hotel.jpg";
 import segLab from "@/assets/segment-lab.jpg";
 import procCutting from "@/assets/process-cutting.jpg";
 import procFinishing from "@/assets/process-finishing.jpg";
+
+const catalogUrl = "https://metalboa-steel-showcase.lovable.app/";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -53,6 +54,7 @@ function Header() {
     { label: "Segmentos", href: "#segmentos" },
     { label: "Processo", href: "#processo" },
     { label: "Contato", href: "#contato" },
+    { label: "Produtos", href: catalogUrl },
   ];
 
   return (
@@ -66,14 +68,14 @@ function Header() {
       <div className={`mx-auto flex max-w-[1600px] items-center justify-between px-6 transition-all duration-500 md:px-12 ${scrolled ? "py-4 md:py-5" : "py-6 md:py-8"}`}>
         <a href="#top" className="flex items-center gap-3" aria-label="MetalBoa">
           <img
-            src={logoAsset.url}
+            src="/metalboa-logo.png"
             alt="MetalBoa"
-            width={180}
-            height={90}
-            className={`h-16 w-auto md:h-24 object-contain transition-all duration-500 ${!scrolled && !isMobileMenuOpen ? "brightness-0 invert" : ""}`}
+            width={1600}
+            height={281}
+            className="h-auto w-36 rounded-sm bg-white px-2 py-1 object-contain sm:w-44 md:w-52"
           />
         </a>
-        <nav className="hidden items-center gap-10 md:flex">
+        <nav className="hidden items-center gap-4 md:flex xl:gap-10">
           {nav.map((n) => (
             <a
               key={n.href}
@@ -747,6 +749,35 @@ function Projects() {
   );
 }
 
+function ProductCatalog() {
+  return (
+    <section aria-labelledby="catalog-title" className="relative bg-ink text-paper">
+      <div className="mx-auto grid max-w-[1600px] items-center gap-8 px-6 py-12 md:grid-cols-2 md:px-12 md:py-16">
+        <div>
+          <h2 id="catalog-title" className="serif text-4xl md:text-5xl">
+            Explore nosso catálogo de produtos
+          </h2>
+          <p className="mt-4 max-w-lg text-paper/80">
+            Conheça nossas bancadas, pias, estantes e outros equipamentos em aço inox.
+          </p>
+          <a
+            href={catalogUrl}
+            className="mt-7 inline-flex items-center gap-3 border border-paper px-5 py-3 font-mono text-sm transition-colors hover:bg-paper hover:text-ink"
+          >
+            Ver catálogo <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <img
+          src="/catalogo-bancada-inox.webp"
+          alt="Bancada em aço inox do catálogo MetalBoa"
+          className="aspect-video w-full rounded-sm bg-white object-contain"
+          loading="lazy"
+        />
+      </div>
+    </section>
+  );
+}
+
 function Differentials() {
   const vantagens = [
     { t: "Resistência à corrosão", d: "O aço inox é altamente resistente à corrosão, tornando-o ideal para ambientes úmidos ou corrosivos." },
@@ -1033,8 +1064,7 @@ function Footer() {
         <div className="grid grid-cols-12 gap-6 border-b border-paper/15 pb-12">
           <div className="col-span-12 md:col-span-5">
             <div className="flex items-center gap-3">
-              <img src={logoAsset.url} alt="MetalBoa" width={36} height={36} className="h-9 w-9 object-contain invert brightness-200" />
-              <span className="font-mono text-[11px] tracking-[0.22em]">METALBOA</span>
+              <img src="/metalboa-logo.png" alt="MetalBoa" width={1600} height={281} className="h-auto w-44 rounded-sm bg-white px-2 py-1 object-contain" />
             </div>
             <p className="serif mt-8 max-w-md text-paper/80 text-xl">
               Fabricação e instalação de soluções completas em aço inox para os ambientes mais exigentes do país.
@@ -1142,6 +1172,7 @@ function Index() {
         <Segments />
         <Process />
         <Projects />
+        <ProductCatalog />
         <Differentials />
         <Testimonial />
         <Faq />
