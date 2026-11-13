@@ -38,6 +38,18 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+function CatalogLink({ onClick }: { onClick?: () => void }) {
+  return (
+    <a
+      href={catalogUrl}
+      onClick={onClick}
+      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-sm bg-brand px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink"
+    >
+      Catálogo de produtos <span aria-hidden="true">↗</span>
+    </a>
+  );
+}
+
 function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -47,7 +59,6 @@ function Header() {
     { label: "Segmentos", href: "#segmentos" },
     { label: "Processo", href: "#processo" },
     { label: "Contato", href: "#contato" },
-    { label: "Produtos", href: catalogUrl },
   ];
 
   return (
@@ -62,25 +73,22 @@ function Header() {
             className="block h-auto w-48 object-contain sm:w-52 xl:w-60"
           />
         </a>
-        <nav className="hidden items-center gap-4 lg:flex xl:gap-8">
-          {nav.map((n) => (
-            <a
-              key={n.href}
-              href={n.href}
-              className="font-mono text-[11px] tracking-[0.2em] uppercase text-ink-soft transition-colors hover:text-brand"
-            >
-              {n.label}
-            </a>
-          ))}
+        <nav aria-label="Projetos sob medida" className="hidden flex-col items-start gap-2 lg:flex">
+          <span className="text-sm font-semibold text-ink">Projetos sob medida</span>
+          <div className="flex items-center gap-3 xl:gap-6">
+            {nav.map((n) => (
+              <a
+                key={n.href}
+                href={n.href}
+                className="font-mono text-[11px] tracking-[0.2em] uppercase text-ink-soft transition-colors hover:text-brand"
+              >
+                {n.label}
+              </a>
+            ))}
+          </div>
         </nav>
         <div className="flex items-center gap-4">
-          <a
-            href="#contato"
-            className="group hidden shrink-0 items-center gap-2 border border-ink px-4 py-2 font-mono text-[11px] tracking-[0.2em] uppercase text-ink transition-colors hover:bg-ink hover:text-paper lg:inline-flex"
-          >
-            Análise Técnica
-            <span className="transition-transform group-hover:translate-x-0.5">→</span>
-          </a>
+          <div className="hidden border-l border-rule pl-4 lg:block"><CatalogLink /></div>
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="p-2 text-ink lg:hidden"
@@ -98,7 +106,9 @@ function Header() {
           isMobileMenuOpen ? "opacity-100 pointer-events-auto" : "invisible opacity-0 pointer-events-none"
         }`}
       >
-        <nav className="flex flex-col items-center justify-center gap-6 px-6 py-8">
+        <div className="flex justify-center border-b border-rule p-5"><CatalogLink onClick={() => setIsMobileMenuOpen(false)} /></div>
+        <nav aria-label="Projetos sob medida" className="flex flex-col items-center justify-center gap-6 px-6 py-8">
+          <span className="text-sm font-semibold text-ink">Projetos sob medida</span>
           {nav.map((n) => (
             <a
               key={n.href}
