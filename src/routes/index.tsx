@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Star, MapPin, Wrench, Instagram, MessageCircle, ChevronLeft, ChevronRight, Menu, X } from "lucide-react";
 
 import heroWelding from "@/assets/hero-welding.jpg";
@@ -39,14 +39,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const nav = [
     { label: "Fábrica", href: "#fabrica" },
@@ -58,33 +51,23 @@ function Header() {
   ];
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b ${
-        scrolled
-          ? "shimmer-bg border-rule shadow-sm"
-          : "bg-transparent border-white/20"
-      }`}
-    >
-      <div className={`mx-auto flex max-w-[1600px] items-center justify-between px-6 transition-all duration-500 md:px-12 ${scrolled ? "py-4 md:py-5" : "py-6 md:py-8"}`}>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-rule bg-white shadow-sm">
+      <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between gap-4 px-6 lg:h-24 xl:px-12">
         <a href="#top" className="flex items-center gap-3" aria-label="MetalBoa">
           <img
             src="/metalboa-logo.png"
             alt="MetalBoa"
             width={1600}
             height={281}
-            className="h-auto w-36 rounded-sm bg-white px-2 py-1 object-contain sm:w-44 md:w-52"
+            className="block h-auto w-48 object-contain sm:w-52 xl:w-60"
           />
         </a>
-        <nav className="hidden items-center gap-4 md:flex xl:gap-10">
+        <nav className="hidden items-center gap-4 lg:flex xl:gap-8">
           {nav.map((n) => (
             <a
               key={n.href}
               href={n.href}
-              className={`font-mono text-[11px] tracking-[0.2em] uppercase transition-colors ${
-                scrolled
-                  ? "text-ink-soft hover:text-ink"
-                  : "text-paper/80 hover:text-paper shadow-sm"
-              }`}
+              className="font-mono text-[11px] tracking-[0.2em] uppercase text-ink-soft transition-colors hover:text-brand"
             >
               {n.label}
             </a>
@@ -93,21 +76,16 @@ function Header() {
         <div className="flex items-center gap-4">
           <a
             href="#contato"
-            className={`hidden md:inline-flex group items-center gap-2 border px-4 py-2 font-mono text-[11px] tracking-[0.2em] uppercase transition-all ${
-              scrolled
-                ? "border-ink text-ink hover:bg-ink hover:text-paper"
-                : "border-paper text-paper hover:bg-paper hover:text-ink"
-            }`}
+            className="group hidden shrink-0 items-center gap-2 border border-ink px-4 py-2 font-mono text-[11px] tracking-[0.2em] uppercase text-ink transition-colors hover:bg-ink hover:text-paper lg:inline-flex"
           >
             Análise Técnica
             <span className="transition-transform group-hover:translate-x-0.5">→</span>
           </a>
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={`md:hidden p-2 transition-colors ${
-              scrolled || isMobileMenuOpen ? "text-ink" : "text-paper"
-            }`}
-            aria-label="Toggle mobile menu"
+            className="p-2 text-ink lg:hidden"
+            aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -116,11 +94,11 @@ function Header() {
 
       {/* Mobile Menu Overlay */}
       <div
-        className={`fixed inset-0 top-[72px] bg-paper transition-all duration-300 ease-in-out md:hidden flex flex-col ${
-          isMobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        className={`fixed inset-0 top-20 overflow-y-auto bg-white transition-all duration-300 ease-in-out lg:hidden flex flex-col ${
+          isMobileMenuOpen ? "opacity-100 pointer-events-auto" : "invisible opacity-0 pointer-events-none"
         }`}
       >
-        <nav className="flex flex-col items-center justify-center h-full gap-8 pb-32">
+        <nav className="flex flex-col items-center justify-center gap-6 px-6 py-8">
           {nav.map((n) => (
             <a
               key={n.href}
