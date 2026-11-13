@@ -1,3 +1,4 @@
+import { heaterPhotos } from "@/components/heater-photos";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import photos from "@/assets/product-photos.json";
@@ -41,15 +42,6 @@ const catalogs: Partial<Record<"atacado" | "varejo" | "cozinhas", CatalogProduct
   }),
 };
 
-const heaterPhotos = [
-  { label: "Vista em perspectiva", size: 1024 },
-  { label: "Painel frontal", size: 640 },
-  { label: "Abertura da porta", size: 640 },
-  { label: "Interior do aquecedor", size: 640 },
-  { label: "Vista superior com a porta aberta", size: 640 },
-  { label: "Grade interna", size: 640 },
-];
-
 function HeaterBanner() {
   const [selected, setSelected] = useState(0);
   const photo = heaterPhotos[selected];
@@ -79,10 +71,10 @@ function HeaterBanner() {
             </div>
           </dl>
           <a
-            href="#aquecedor-de-marmitas-veicular"
+            href="/produtos/aquecedor-de-marmitas-veicular"
             className="mt-8 inline-flex w-fit items-center gap-3 bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink"
           >
-            Ver modelos e pedir cotação <span aria-hidden="true">→</span>
+            Conhecer o aquecedor <span aria-hidden="true">→</span>
           </a>
         </div>
         <div className="flex min-w-0 flex-col justify-center border-t border-rule bg-white px-6 py-6 sm:px-10 lg:border-l lg:border-t-0">
@@ -180,11 +172,12 @@ function ProductsPage() {
                   <span className="text-xs text-ink-soft">{categories[category]}</span>
                   <h2 className="serif text-2xl">{name}</h2>
                   <details className="text-sm text-ink-soft">
-                    <summary className="cursor-pointer font-semibold text-ink">Ver detalhes</summary>
+                    <summary className="cursor-pointer font-semibold text-ink">Informações do produto</summary>
                     <p className="mt-2">{heater
                       ? "Aquecedor compacto com termostato, ligação à bateria do veículo e instalação sem cortes ou adaptações. Acompanha guia de instalação."
                       : "Consulte nossa equipe para confirmar medidas, materiais e disponibilidade."}</p>
                   </details>
+                  {heater && <Link to="/produtos/aquecedor-de-marmitas-veicular" className="text-sm font-semibold text-brand hover:underline">Ver ficha completa →</Link>}
                   {heater && (
                     <label className="grid gap-2 text-sm">
                       Capacidade

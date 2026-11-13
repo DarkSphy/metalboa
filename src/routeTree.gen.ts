@@ -13,6 +13,14 @@ import { Route as IndexRouteImport } from './routes/index'
 
 import { Route as ProdutosRouteImport } from './routes/produtos'
 
+import { Route as HeaterRouteImport } from './routes/produtos_.aquecedor-de-marmitas-veicular'
+
+const HeaterRoute = HeaterRouteImport.update({
+  id: '/produtos_/aquecedor-de-marmitas-veicular',
+  path: '/produtos/aquecedor-de-marmitas-veicular',
+  getParentRoute: () => rootRouteImport,
+} as any)
+
 const ProdutosRoute = ProdutosRouteImport.update({
   id: '/produtos',
   path: '/produtos',
@@ -26,33 +34,44 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/produtos/aquecedor-de-marmitas-veicular': typeof HeaterRoute
   '/': typeof IndexRoute
   '/produtos': typeof ProdutosRoute
 }
 export interface FileRoutesByTo {
+  '/produtos/aquecedor-de-marmitas-veicular': typeof HeaterRoute
   '/': typeof IndexRoute
   '/produtos': typeof ProdutosRoute
 }
 export interface FileRoutesById {
+  '/produtos_/aquecedor-de-marmitas-veicular': typeof HeaterRoute
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/produtos': typeof ProdutosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/produtos'
+  fullPaths: '/' | '/produtos' | '/produtos/aquecedor-de-marmitas-veicular'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/produtos'
-  id: '__root__' | '/' | '/produtos'
+  to: '/' | '/produtos' | '/produtos/aquecedor-de-marmitas-veicular'
+  id: '__root__' | '/' | '/produtos' | '/produtos_/aquecedor-de-marmitas-veicular'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  HeaterRoute: typeof HeaterRoute
   IndexRoute: typeof IndexRoute
   ProdutosRoute: typeof ProdutosRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/produtos_/aquecedor-de-marmitas-veicular': {
+      id: '/produtos_/aquecedor-de-marmitas-veicular'
+      path: '/produtos/aquecedor-de-marmitas-veicular'
+      fullPath: '/produtos/aquecedor-de-marmitas-veicular'
+      preLoaderRoute: typeof HeaterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/produtos': {
       id: '/produtos'
       path: '/produtos'
@@ -71,6 +90,7 @@ declare module '@tanstack/react-router' {
 }
 
 const rootRouteChildren: RootRouteChildren = {
+  HeaterRoute: HeaterRoute,
   IndexRoute: IndexRoute,
   ProdutosRoute: ProdutosRoute,
 }
