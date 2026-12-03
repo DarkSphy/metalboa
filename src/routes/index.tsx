@@ -610,11 +610,91 @@ function Projects() {
       layout: "/projects/linha-coccao-layout.png",
       layoutAlt: "Desenho técnico da linha de cocção com coifa e bancadas",
     },
+    {
+      id: "bancada-preparo-refrigerada",
+      title: "Preparo com bancada refrigerada",
+      category: "Preparo e lavagem",
+      description: "Estação de preparo em inox com área de higienização e apoio refrigerado.",
+      render: "/projects/bancada-preparo-render.jpg",
+      renderAlt: "Chef preparando ingredientes em bancada profissional de inox com cuba",
+      layout: "/projects/bancada-refrigerada-layout.png",
+      layoutAlt: "Desenho técnico de bancada refrigerada com área de cuba e apoio",
+    },
+    {
+      id: "cozinha-linha-amarela",
+      title: "Cozinha com linha de cocção",
+      category: "Cocção e exaustão",
+      description: "Fritadeiras, chapa, refrigeração e bancadas reunidas em uma linha de produção.",
+      render: "/projects/cozinha-linha-amarela-render.jpg",
+      renderAlt: "Cozinha profissional com fritadeiras amarelas, chapa e equipe em operação",
+      layout: "/projects/cozinha-linha-amarela-layout.png",
+      layoutAlt: "Modelo 3D do layout da cozinha com equipamentos de cocção e refrigeração",
+    },
+    {
+      id: "cozinha-ilha-central",
+      title: "Cozinha com ilha central",
+      category: "Cozinhas",
+      description: "Estações de cocção, lavagem e preparo organizadas ao redor de uma ilha de trabalho.",
+      render: "/projects/cozinha-ilha-render.jpg",
+      renderAlt: "Cozinha industrial em inox com ilha central de trabalho e coifa ampla",
+      layout: "/projects/cozinha-ilha-layout.png",
+      layoutAlt: "Modelo 3D da cozinha com ilha central e bancadas perimetrais",
+    },
+    {
+      id: "cozinha-exaustao-setorizada",
+      title: "Cozinha com exaustão setorizada",
+      category: "Cocção e exaustão",
+      description: "Projeto de infraestrutura com coifas e dutos planejados para diferentes áreas de cocção.",
+      render: "/projects/cozinha-exaustao-render.jpg",
+      renderAlt: "Render de cozinha profissional com áreas setorizadas e sistema de exaustão",
+      layout: "/projects/cozinha-exaustao-layout.png",
+      layoutAlt: "Desenho técnico da cozinha com dutos e pontos de exaustão sobre a cobertura",
+    },
+    {
+      id: "cozinha-mezanino",
+      title: "Cozinha em dois níveis",
+      category: "Cozinhas",
+      description: "Aproveitamento vertical do espaço com áreas de apoio e equipamentos distribuídos em dois pavimentos.",
+      render: "/projects/cozinha-mezanino-render.jpg",
+      renderAlt: "Render de cozinha profissional organizada em dois níveis com escada de acesso",
+      layout: "/projects/cozinha-mezanino-layout.png",
+      layoutAlt: "Modelo 3D do projeto da cozinha em dois níveis",
+    },
+    {
+      id: "mesa-aparador-inox",
+      title: "Mesa inox com aparador e cesto",
+      category: "Equipamentos inox",
+      description: "Mesa de trabalho em inox com aparador perimetral, cesto embutido e prateleira inferior.",
+      render: "/projects/mesa-aparador-render.jpg",
+      renderAlt: "Mesa profissional de aço inox com aparador, cesto embutido e prateleira inferior",
+      layout: "/projects/mesa-aparador-layout.png",
+      layoutAlt: "Desenho técnico cotado da mesa em inox com aparador e cesto",
+    },
+    {
+      id: "mesa-termica-quente",
+      title: "Mesa térmica quente VMI",
+      category: "Equipamentos inox",
+      description: "Mesa térmica móvel com cubas para conservação aquecida e proteção superior.",
+      render: "/projects/mesa-termica-render.jpg",
+      renderAlt: "Mesa térmica profissional móvel com cubas e proteção superior",
+      layout: "/projects/mesa-termica-layout.png",
+      layoutAlt: "Modelo 3D cotado da mesa térmica quente VMI",
+    },
+    {
+      id: "celula-solda-robotizada",
+      title: "Célula de solda robotizada",
+      category: "Fabricação",
+      description: "Conjunto de soldagem com braço robótico integrado à estrutura e à exaustão dedicada.",
+      render: "/projects/celula-solda-render.jpg",
+      renderAlt: "Braço robótico soldando peças metálicas em célula industrial protegida",
+      layout: "/projects/celula-solda-layout.png",
+      layoutAlt: "Modelo 3D da célula de solda robotizada com coifa e duto de exaustão",
+    },
   ];
 
   const [filter, setFilter] = useState("Todos");
   const [selected, setSelected] = useState(0);
-  const groups = ["Todos", "Cozinhas", "Cocção e exaustão", "Preparo e lavagem", "Estoque"];
+  const groups = ["Todos", "Cozinhas", "Cocção e exaustão", "Preparo e lavagem", "Estoque", "Equipamentos inox", "Fabricação"];
   const visible = projects.filter((project) => filter === "Todos" || project.category === filter);
   const current = visible[selected] ?? visible[0];
 
