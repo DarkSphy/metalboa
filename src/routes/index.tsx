@@ -533,7 +533,7 @@ function Projects() {
     description: string;
     render: string;
     renderAlt: string;
-    alternateRender?: string;
+    alternateRenders?: { src: string; alt: string }[];
     layout: string;
     layoutAlt: string;
   };
@@ -546,7 +546,9 @@ function Projects() {
       description: "Cocção, preparo e lavagem organizados para acompanhar o ritmo da operação.",
       render: "/projects/cozinha-integrada-render.jpg",
       renderAlt: "Render de cozinha profissional integrada com equipe em operação",
-      alternateRender: "/projects/cozinha-integrada-render-2.jpg",
+      alternateRenders: [
+        { src: "/projects/cozinha-integrada-render-2.jpg", alt: "Outra perspectiva renderizada da cozinha integrada" },
+      ],
       layout: "/projects/cozinha-integrada-layout.png",
       layoutAlt: "Desenho técnico em perspectiva da cozinha integrada",
     },
@@ -690,6 +692,60 @@ function Projects() {
       layout: "/projects/celula-solda-layout.png",
       layoutAlt: "Modelo 3D da célula de solda robotizada com coifa e duto de exaustão",
     },
+    {
+      id: "bancada-cuba-unica",
+      title: "Bancada com cuba única",
+      category: "Equipamentos inox",
+      description: "Bancada de 1.200 × 800 × 900 mm com cuba de 700 × 600 × 300 mm e prateleira inferior.",
+      render: "/projects/bancada-cuba-unica-render.jpg",
+      renderAlt: "Bancada inox com uma cuba ampla e prateleira inferior",
+      layout: "/projects/bancada-cuba-unica-layout.png",
+      layoutAlt: "Desenho técnico da bancada de 1.200 por 800 milímetros com cuba única",
+    },
+    {
+      id: "bancada-duas-prateleiras",
+      title: "Bancada com duas prateleiras",
+      category: "Equipamentos inox",
+      description: "Superfície de trabalho de 2.500 × 500 mm com aparador e duas prateleiras inferiores.",
+      render: "/projects/bancada-duas-prateleiras-render.jpg",
+      renderAlt: "Bancada longa em aço inox com aparador e duas prateleiras inferiores",
+      layout: "/projects/bancada-duas-prateleiras-layout.png",
+      layoutAlt: "Desenho técnico cotado da bancada de 2.500 milímetros com duas prateleiras",
+    },
+    {
+      id: "bancada-duas-cubas",
+      title: "Bancada com duas cubas",
+      category: "Equipamentos inox",
+      description: "Bancada de 2.100 × 600 mm com duas cubas de 600 × 500 × 400 mm e prateleira inferior.",
+      render: "/projects/bancada-duas-cubas-render.jpg",
+      renderAlt: "Bancada inox profissional com duas cubas profundas e prateleira inferior",
+      layout: "/projects/bancada-duas-cubas-layout.png",
+      layoutAlt: "Desenho técnico da bancada de 2.100 milímetros com duas cubas",
+    },
+    {
+      id: "bancada-armario-inferior",
+      title: "Bancada com armário inferior",
+      category: "Equipamentos inox",
+      description: "Bancada móvel de 1.800 × 620 × 900 mm com cuba, portas inferiores e rodízios.",
+      render: "/projects/bancada-armario-render.jpg",
+      renderAlt: "Bancada em aço inox com cuba, armário inferior fechado e rodízios",
+      layout: "/projects/bancada-armario-layout.png",
+      layoutAlt: "Desenho técnico da bancada com cuba e armário inferior",
+    },
+    {
+      id: "bancada-montagem",
+      title: "Bancada para montagem de alimentos",
+      category: "Equipamentos inox",
+      description: "Estação móvel de montagem com cubas para ingredientes, prateleiras e área de apoio.",
+      render: "/projects/bancada-sanduiche-render.jpg",
+      renderAlt: "Estação inox para montagem de sanduíches com ingredientes, prateleiras e armário refrigerado",
+      alternateRenders: [
+        { src: "/projects/bancada-montagem-render.jpg", alt: "Modelo renderizado da bancada móvel para montagem com cubas e prateleiras" },
+        { src: "/projects/bancada-montagem-render-2.jpg", alt: "Outra perspectiva da bancada de montagem com cubas e recipientes superiores" },
+      ],
+      layout: "/projects/bancada-montagem-layout.png",
+      layoutAlt: "Desenho técnico cotado da estação móvel para montagem de alimentos",
+    },
   ];
 
   const [filter, setFilter] = useState("Todos");
@@ -803,12 +859,14 @@ function Projects() {
                   </figcaption>
                   <img src={current.render} alt={current.renderAlt} className="aspect-video w-full bg-paper object-contain" />
                 </figure>
-                {current.alternateRender && (
-                  <figure className="overflow-hidden border border-rule bg-ink">
-                    <figcaption className="bg-ink px-4 py-3 font-mono text-[9px] tracking-[0.18em] uppercase text-white/75">02 · Outro ângulo do ambiente</figcaption>
-                    <img src={current.alternateRender} alt="Outra perspectiva renderizada da cozinha integrada" className="aspect-video w-full bg-paper object-contain" />
+                {current.alternateRenders?.map((render, index) => (
+                  <figure key={render.src} className="overflow-hidden border border-rule bg-ink">
+                    <figcaption className="bg-ink px-4 py-3 font-mono text-[9px] tracking-[0.18em] uppercase text-white/75">
+                      {String(index + 2).padStart(2, "0")} · Outra perspectiva
+                    </figcaption>
+                    <img src={render.src} alt={render.alt} className="aspect-video w-full bg-paper object-contain" />
                   </figure>
-                )}
+                ))}
               </div>
               <figure className="overflow-hidden border border-rule bg-[#e8e8e5]">
                 <figcaption className="flex items-center justify-between gap-3 bg-white px-4 py-3 font-mono text-[9px] tracking-[0.18em] uppercase text-ink/70">
