@@ -526,149 +526,221 @@ function Process() {
 }
 
 function Projects() {
-  const images = [
+  type Project = {
+    id: string;
+    title: string;
+    category: string;
+    description: string;
+    render: string;
+    renderAlt: string;
+    alternateRender?: string;
+    layout: string;
+    layoutAlt: string;
+  };
+
+  const projects: Project[] = [
     {
-      src: "/projeto-3d-1.jpg",
-      title: "Exaustão e Ventilação",
-      desc: "Projeto de coifas e dutos",
-      aspect: "aspect-[4/3]",
+      id: "cozinha-integrada",
+      title: "Cozinha integrada",
+      category: "Cozinhas",
+      description: "Cocção, preparo e lavagem organizados para acompanhar o ritmo da operação.",
+      render: "/projects/cozinha-integrada-render.jpg",
+      renderAlt: "Render de cozinha profissional integrada com equipe em operação",
+      alternateRender: "/projects/cozinha-integrada-render-2.jpg",
+      layout: "/projects/cozinha-integrada-layout.png",
+      layoutAlt: "Desenho técnico em perspectiva da cozinha integrada",
     },
     {
-      src: "/projeto-3d-2.jpg",
-      title: "Cozinha Profissional",
-      desc: "Layout completo",
-      aspect: "aspect-[4/5]",
+      id: "cozinha-formiga",
+      title: "Cozinha Formiga",
+      category: "Cozinhas",
+      description: "Layout aberto com estações de trabalho e equipamentos distribuídos por fluxo.",
+      render: "/projects/cozinha-formiga-render.jpg",
+      renderAlt: "Render de cozinha industrial em perspectiva, com estações de preparo e cocção",
+      layout: "/projects/cozinha-formiga-layout.png",
+      layoutAlt: "Modelo 3D aberto do layout da cozinha Formiga",
     },
     {
-      src: "/projeto-3d-3.jpg",
-      title: "Linha de Distribuição",
-      desc: "Balcão self-service",
-      aspect: "aspect-[4/5]",
+      id: "ilha-coccao",
+      title: "Ilha de cocção profissional",
+      category: "Cocção e exaustão",
+      description: "Equipamentos agrupados em uma ilha central com exaustão dedicada.",
+      render: "/projects/cozinha-coccao-render.jpg",
+      renderAlt: "Render de ilha compacta de cocção em aço inox",
+      layout: "/projects/cozinha-coccao-layout.png",
+      layoutAlt: "Modelo 3D da ilha de cocção com coifa e forno",
     },
     {
-      src: "/projeto-3d-4.jpg",
-      title: "Preparo e Lavagem",
-      desc: "Bancadas e pias sob medida",
-      aspect: "aspect-[4/3]",
+      id: "estoque-enxoval",
+      title: "Estoque e enxoval",
+      category: "Estoque",
+      description: "Estantes planejadas para guardar insumos e materiais com fácil acesso.",
+      render: "/projects/estoque-render.jpg",
+      renderAlt: "Render de estoque organizado com estantes metálicas e caixas",
+      layout: "/projects/estoque-layout.png",
+      layoutAlt: "Modelo 3D de estantes para estoque e enxoval",
     },
     {
-      src: "/projeto-3d-5.jpg",
-      title: "Linha de Cocção",
-      desc: "Distribuição técnica de coifas e bancadas",
-      aspect: "aspect-[16/9]",
+      id: "preparo-lavagem",
+      title: "Preparo e higienização",
+      category: "Preparo e lavagem",
+      description: "Bancadas, cubas e áreas de apoio organizadas para uma rotina de lavagem eficiente.",
+      render: "/projects/preparo-lavagem-render.jpg",
+      renderAlt: "Render de área profissional de lavagem e preparo de alimentos",
+      layout: "/projects/preparo-lavagem-layout.png",
+      layoutAlt: "Modelo 3D de bancada com cubas e prateleira de apoio",
     },
     {
-      src: "/projeto-3d-6.jpg",
-      title: "Cozinha Industrial",
-      desc: "Fluxo completo para operação profissional",
-      aspect: "aspect-[16/9]",
+      id: "bancada-exaustao",
+      title: "Bancada e exaustão",
+      category: "Cocção e exaustão",
+      description: "Bancada de apoio, coifa e dutos compatibilizados com o espaço disponível.",
+      render: "/projects/bancada-exaustao-render.jpg",
+      renderAlt: "Render de bancada inox com coifa, dutos e armário de apoio",
+      layout: "/projects/bancada-exaustao-layout.png",
+      layoutAlt: "Desenho técnico da bancada com dutos de exaustão e armário",
     },
     {
-      src: "/projeto-3d-7.jpg",
-      title: "Área de Exaustão",
-      desc: "Dutos e captação dimensionados em 3D",
-      aspect: "aspect-[16/9]",
-    },
-    {
-      src: "/projeto-3d-8.jpg",
-      title: "Sistema de Coifa",
-      desc: "Conjunto de ventilação para cocção",
-      aspect: "aspect-[16/9]",
-    },
-    {
-      src: "/projeto-3d-9.jpg",
-      title: "Instalação em Alvenaria",
-      desc: "Integração entre inox, dutos e ambiente",
-      aspect: "aspect-[16/9]",
-    },
-    {
-      src: "/projeto-3d-10.jpg",
-      title: "Layout Técnico",
-      desc: "Modelagem para compatibilização de obra",
-      aspect: "aspect-[16/9]",
-    },
-    {
-      src: "/projeto-3d-11.jpg",
-      title: "Cozinha com Cobertura",
-      desc: "Planejamento de área operacional coberta",
-      aspect: "aspect-[16/9]",
-    },
-    {
-      src: "/projeto-3d-12.jpg",
-      title: "Módulos de Cocção",
-      desc: "Equipamentos alinhados ao fluxo de produção",
-      aspect: "aspect-[16/9]",
-    },
-    {
-      src: "/projeto-3d-13.jpg",
-      title: "Rede de Dutos",
-      desc: "Distribuição superior para exaustão industrial",
-      aspect: "aspect-[16/9]",
-    },
-    {
-      src: "/projeto-3d-14.jpg",
-      title: "Planta Técnica 3D",
-      desc: "Vista geral para execução em aço inox",
-      aspect: "aspect-[16/9]",
+      id: "linha-coccao",
+      title: "Linha de cocção e preparo",
+      category: "Cocção e exaustão",
+      description: "Cocção central e bancadas de apoio distribuídas para um fluxo contínuo.",
+      render: "/projects/linha-coccao-render.jpg",
+      renderAlt: "Render de cozinha profissional com linha de cocção e bancadas de preparo",
+      layout: "/projects/linha-coccao-layout.png",
+      layoutAlt: "Desenho técnico da linha de cocção com coifa e bancadas",
     },
   ];
 
   const [filter, setFilter] = useState("Todos");
   const [selected, setSelected] = useState(0);
-  const groups = ["Todos", "Exaustão", "Cozinhas", "Layout e instalação"];
-  const groupByProject = [1, 2, 2, 2, 2, 2, 1, 1, 3, 3, 2, 2, 1, 3];
-  const visible = images.filter((_, index) => filter === "Todos" || groups[groupByProject[index]] === filter);
-  const current = visible[selected];
+  const groups = ["Todos", "Cozinhas", "Cocção e exaustão", "Preparo e lavagem", "Estoque"];
+  const visible = projects.filter((project) => filter === "Todos" || project.category === filter);
+  const current = visible[selected] ?? visible[0];
 
   return (
     <section id="projetos" className="scroll-mt-20 lg:scroll-mt-24 bg-paper px-6 py-32 md:px-12 md:py-48">
       <div className="mx-auto max-w-[1600px]">
         <div className="grid grid-cols-12 items-end gap-6 border-b border-rule pb-10">
           <div className="col-span-12 md:col-span-8">
-            <span className="eyebrow">— 06 / Engenharia e Projeto</span>
-            <h2 className="serif mt-6 text-ink text-[clamp(2.2rem,4.6vw,4.8rem)]">
-              Do ambiente virtual para a <em className="italic text-brand">realidade</em> em aço inox.
+            <span className="eyebrow">— 06 / Projetos sob medida</span>
+            <h2 className="serif mt-6 text-ink text-[clamp(2.2rem,4.6vw,4.8rem)] leading-[1.08]">
+              Cada operação pede um projeto <em className="italic text-brand">feito para ela.</em>
             </h2>
           </div>
           <div className="col-span-12 md:col-span-4">
             <p className="text-ink-soft leading-relaxed">
-              Nossos projetos nascem no ambiente 3D com precisão milimétrica. Explore nossas modelagens que orientam a execução perfeita de cada equipamento, garantindo um encaixe ideal e funcionalidade impecável.
+              Explore o render e o layout técnico lado a lado. Cada solução começa pelo espaço, pelos equipamentos e pelo fluxo de trabalho de quem vai usar a cozinha.
             </p>
           </div>
         </div>
 
+        <div className="relative mt-10 grid overflow-hidden bg-ink text-paper md:min-h-[360px] md:grid-cols-12">
+          <div className="relative z-10 flex flex-col justify-between gap-8 p-7 sm:p-10 md:col-span-5 md:p-12">
+            <div>
+              <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-brand">Do espaço ao fluxo</span>
+              <h3 className="serif mt-5 text-3xl leading-tight sm:text-4xl">
+                O projeto começa pelo trabalho que acontece aqui.
+              </h3>
+            </div>
+            <p className="max-w-md text-sm leading-relaxed text-paper/70">
+              Cocção, preparo, higienização e estoque conectados em um ambiente pensado para a rotina real da equipe.
+            </p>
+          </div>
+          <div className="relative min-h-[260px] md:col-span-7 md:min-h-full">
+            <img
+              src="/projects/chef-operacao.jpg"
+              alt="Equipe de cozinha trabalhando em uma cozinha profissional"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/20 to-transparent md:from-ink/30" />
+            <span className="absolute bottom-5 right-5 border border-white/30 bg-ink/50 px-3 py-2 font-mono text-[9px] tracking-[0.18em] uppercase text-white backdrop-blur-sm">
+              Planejamento · fabricação · instalação
+            </span>
+          </div>
+        </div>
+
         <div className="mt-6"><ProjectQuote /></div>
-        <div role="group" aria-label="Filtrar projetos por tipo" className="mt-8 flex flex-wrap gap-2">
+        <div role="group" aria-label="Filtrar projetos por tipo" className="mt-10 flex flex-wrap gap-2">
           {groups.map((group) => (
             <button key={group} type="button" aria-pressed={filter === group}
               onClick={() => { setFilter(group); setSelected(0); }}
-              className="border border-rule px-4 py-2 text-sm font-semibold hover:border-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white">
+              className="border border-rule px-4 py-2 text-sm font-semibold transition-colors hover:border-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white">
               {group}
             </button>
           ))}
         </div>
         <Dialog>
-          <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {visible.map((image, index) => (
-              <DialogTrigger key={image.src} asChild>
-                <button type="button" onClick={() => setSelected(index)} className={`group overflow-hidden border border-rule bg-white text-left hover:border-brand ${index === 0 ? "md:col-span-2" : ""}`}>
-                  <img src={image.src} alt="" loading="lazy" className="aspect-video max-h-[480px] w-full bg-paper object-contain" />
-                  <span className="block border-t border-rule p-5">
-                    <span className="serif block text-2xl text-ink group-hover:text-brand">{image.title}</span>
-                    <span className="mt-1 block text-sm text-ink-soft">{image.desc}</span>
+              <DialogTrigger key={image.id} asChild>
+                <button
+                  type="button"
+                  onClick={() => setSelected(index)}
+                  aria-label={`Ver o render e o layout do projeto ${image.title}`}
+                  className={`group relative min-h-[340px] overflow-hidden bg-ink text-left ${index === 0 ? "md:col-span-2 xl:min-h-[500px]" : ""}`}
+                >
+                  <img
+                    src={image.render}
+                    alt={image.renderAlt}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-ink/10 transition-colors group-hover:from-ink/95" />
+                  <span className="absolute left-5 top-5 border border-white/40 bg-ink/45 px-3 py-2 font-mono text-[9px] tracking-[0.18em] uppercase text-white backdrop-blur-sm">
+                    {image.category}
+                  </span>
+                  <span className="absolute right-5 top-5 hidden w-32 border border-white/70 bg-white p-1.5 shadow-xl transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-2 sm:block xl:w-40">
+                    <img src={image.layout} alt="" loading="lazy" className="aspect-[4/3] w-full object-contain" />
+                    <span className="mt-1 block text-center font-mono text-[8px] tracking-[0.16em] uppercase text-ink/70">Layout técnico</span>
+                  </span>
+                  <span className="absolute inset-x-0 bottom-0 block p-5 text-white sm:p-7">
+                    <span className="mb-3 block font-mono text-[9px] tracking-[0.2em] uppercase text-white/65">{String(index + 1).padStart(2, "0")} / {String(visible.length).padStart(2, "0")} · Render + projeto</span>
+                    <span className="serif block text-2xl leading-tight sm:text-3xl">{image.title}</span>
+                    <span className="mt-2 block max-w-lg text-sm leading-relaxed text-white/75">{image.description}</span>
+                    <span className="mt-5 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] uppercase text-white transition-colors group-hover:text-brand">
+                      Ver comparação <span aria-hidden="true">↗</span>
+                    </span>
                   </span>
                 </button>
               </DialogTrigger>
             ))}
           </div>
-          <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-5xl">
-            <DialogTitle>{current.title}</DialogTitle>
-            <DialogDescription>{current.desc}</DialogDescription>
-            <img src={current.src} alt={current.title} className="max-h-[65dvh] w-full object-contain" />
-            <div className="flex items-center justify-between gap-3">
-              <button type="button" className="p-2 text-brand" onClick={() => setSelected((selected + visible.length - 1) % visible.length)}>← Anterior</button>
-              <span className="text-sm text-ink-soft">{selected + 1} / {visible.length}</span>
-              <button type="button" className="p-2 text-brand" onClick={() => setSelected((selected + 1) % visible.length)}>Próximo →</button>
+          <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-6xl">
+            <div className="grid gap-6 md:grid-cols-12 md:items-end">
+              <div className="md:col-span-8">
+                <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-brand">Estudo de projeto · {current.category}</span>
+                <DialogTitle className="serif mt-2 text-3xl">{current.title}</DialogTitle>
+              </div>
+              <DialogDescription className="md:col-span-4">{current.description}</DialogDescription>
+            </div>
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
+              <div className="space-y-4">
+                <figure className="overflow-hidden border border-rule bg-ink">
+                  <figcaption className="flex items-center justify-between gap-3 bg-ink px-4 py-3 font-mono text-[9px] tracking-[0.18em] uppercase text-white/75">
+                    <span>01 · Renderização</span><span>Visualização do ambiente</span>
+                  </figcaption>
+                  <img src={current.render} alt={current.renderAlt} className="aspect-video w-full bg-paper object-contain" />
+                </figure>
+                {current.alternateRender && (
+                  <figure className="overflow-hidden border border-rule bg-ink">
+                    <figcaption className="bg-ink px-4 py-3 font-mono text-[9px] tracking-[0.18em] uppercase text-white/75">02 · Outro ângulo do ambiente</figcaption>
+                    <img src={current.alternateRender} alt="Outra perspectiva renderizada da cozinha integrada" className="aspect-video w-full bg-paper object-contain" />
+                  </figure>
+                )}
+              </div>
+              <figure className="overflow-hidden border border-rule bg-[#e8e8e5]">
+                <figcaption className="flex items-center justify-between gap-3 bg-white px-4 py-3 font-mono text-[9px] tracking-[0.18em] uppercase text-ink/70">
+                  <span>03 · Layout técnico</span><span>Estudo de implantação</span>
+                </figcaption>
+                <img src={current.layout} alt={current.layoutAlt} className="aspect-[4/3] w-full object-contain md:aspect-[3/4]" />
+              </figure>
+            </div>
+            <div className="mt-5 flex items-center justify-between gap-3 border-t border-rule pt-4">
+              <button type="button" className="font-mono text-[10px] tracking-[0.14em] uppercase text-brand" onClick={() => setSelected((selected + visible.length - 1) % visible.length)}>← Projeto anterior</button>
+              <span className="font-mono text-[10px] text-ink-soft">{String(selected + 1).padStart(2, "0")} / {String(visible.length).padStart(2, "0")}</span>
+              <button type="button" className="font-mono text-[10px] tracking-[0.14em] uppercase text-brand" onClick={() => setSelected((selected + 1) % visible.length)}>Próximo projeto →</button>
             </div>
           </DialogContent>
         </Dialog>
